@@ -1,0 +1,1210 @@
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs,array,longtable}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Linear bounds for the variance of Tr exp(itH) in the Gaussian orthogonal and symplectic ensembles},
+  pdfauthor={Yitzchak Shmalo}
+}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\pv}{\operatorname{pv}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\trn}{\mathrm{tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Hc}{\mathcal{H}}
+\newcommand{\Fo}{\mathfrak{F}}
+\newcommand{\Tc}{\mathcal{T}}
+\newcommand{\J}{\mathcal{J}}
+\newcommand{\Bc}{\mathcal{B}}
+\newcommand{\Ec}{\mathsf{E}}
+\newcommand{\Dm}{\mathsf{D}}
+\newcommand{\pr}[2]{(#1,#2)}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\anchor}[1]{\leavevmode\phantomsection\label{#1}}
+
+\title{Linear bounds for the variance of $\Tr e^{itH}$\\ in the Gaussian orthogonal and symplectic ensembles}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\pagestyle{plain}
+
+\begin{abstract}
+Let $H$ be a matrix with $N$ eigenvalues from the Gaussian orthogonal or symplectic ensemble, normalised so that its spectrum fills $[-2,2]$; in the symplectic case each Kramers pair is counted once. We prove that $\Var\Tr e^{itH}\le C\min(|t|,N)$ for every $N\ge1$ and every real $t$, where $C$ is an absolute constant. For the unitary ensemble such a bound is known with an explicit constant; the other two ensembles are Pfaffian point processes and need further terms to be controlled. The symplectic variance is one half of the unitary variance of size $2N$, and for even $N$ the orthogonal variance is twice the unitary one of size $N$, in both cases up to a principal value integral and boundary terms. The integral is controlled by the $L^3$ theory of Hermite expansions, and odd orthogonal sizes are reduced to even ones. For the symplectic ensemble we also determine the limit of $N^{-1}\Var\Tr e^{isNH}$: it is the average over the semicircle of the sine-kernel form factor. In particular the variance at $t=2N$, the Heisenberg time at the centre of the spectrum, is of order $N$. The logarithmic singularity of the local form factor produces no factor $\log N$ in the trace.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification:} Primary 60B20; Secondary 15B52, 33C45, 42C10.\\
+\textbf{Keywords:} Gaussian ensembles, spectral form factor, linear eigenvalue statistics, variance bounds, Pfaffian point processes, Hermite functions.
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Setting}
+\leavevmode\phantomsection\label{nt:H}Let $\beta\in\{1,2,4\}$ and let $H=H_N$ be a random matrix of the Gaussian orthogonal (GOE, $\beta=1$), unitary (GUE, $\beta=2$) or symplectic (GSE, $\beta=4$) ensemble. It is real symmetric of size $N$, complex Hermitian of size $N$, or a quaternion self-dual matrix written as a complex Hermitian matrix of size $2N$, whose eigenvalues occur in equal pairs. Let $\lambda_1,\dots,\lambda_N$ be the eigenvalues, each pair being listed once when $\beta=4$. The ensembles are normalised by requiring that $(\lambda_1,\dots,\lambda_N)$ has density proportional to
+\begin{equation}\label{eq:norm}
+\prod_{1\le j<k\le N}|\lambda_j-\lambda_k|^{\beta}\;\exp\Bigl(-\frac{\beta N}4\sum_{j=1}^N\lambda_j^2\Bigr).
+\end{equation}
+\leavevmode\phantomsection\label{nt:rho}The limiting eigenvalue density is the semicircle $\rho(E):=\sqrt{(4-E^2)_+}/(2\pi)$. For $t\in\R$ put
+\begin{equation}\label{eq:ZV}
+Z=Z_N(t):=\sum_{j=1}^Ne^{it\lambda_j},\qquad V^\beta_N(t):=\E\,\bigl|Z-\E Z\bigr|^2 .
+\end{equation}
+The function $V^\beta_N$ is the connected spectral form factor, without the factor $N^{-2}$. \leavevmode\phantomsection\label{nt:Tr}Here $i$ is the imaginary unit, and in terms of the matrix trace $\Tr$ one has $Z=\Tr e^{itH}$ for $\beta=1,2$ and $Z=\frac12\Tr e^{itH}$ for $\beta=4$, where each pair of eigenvalues is counted once.
+
+\subsection{Results}
+\begin{theorem}\label{thm:main}
+There is an absolute constant $C$ such that
+\[
+V^\beta_N(t)\le C\min(|t|,N)\qquad\text{for all }\beta\in\{1,2,4\},\ N\ge1,\ t\in\R .
+\]
+For $\beta=2$ one has the sharper inequality $V^2_N(t)\le\min(C_*|t|,N)$, where \leavevmode\phantomsection\label{nt:Cstar}$C_*:=\max_{x>0}\sin^2x/x=0.72461\ldots$.
+\end{theorem}
+
+The case $\beta=2$ is not new. For every orthogonal polynomial ensemble the variance of $\sum_je^{it\lambda_j}$ is at most the smaller of $N$ and $C_*|t|$ times the recurrence coefficient which joins the degrees $N-1$ and $N$~\cite[Theorem~2.2]{Shmalo26}, and this coefficient equals $1$ for the GUE normalised as above. We give a short proof with the constant $1$, which is all that the other two ensembles require.
+
+The second result concerns times of the order of $N$. For $r\ge0$ define the local form factors
+\begin{equation}\label{eq:kappa}
+\kappa_2(r):=\min(r,1),\qquad\kappa_4(r):=\begin{cases}\dfrac r2-\dfrac r4\log|1-r|,&0\le r\le2,\ r\ne1,\\[4pt] 1,&r>2.\end{cases}
+\end{equation}
+The function $\kappa_4$ tends to $+\infty$ logarithmically at $r=1$, and it is integrable there. For $s\in\R$ put
+\begin{equation}\label{eq:Phi}
+\Phi_\beta(s):=\int_{-2}^{2}\rho(E)\,\kappa_\beta\Bigl(\frac{|s|}{\sqrt{4-E^2}}\Bigr)dE .
+\end{equation}
+Here $\beta\in\{1,2,4\}$, and $\kappa_1$, which enters only the discussion of the orthogonal ensemble, is given in~\eqref{eq:kappa1}. The integral converges for every $s$, and $\Phi_\beta$ is continuous (Lemma~\ref{lem:Phi}).
+
+\begin{theorem}\label{thm:limit}
+For $\beta\in\{2,4\}$,
+\[
+\lim_{N\to\infty}\frac{V^\beta_N(sN)}{N}=\Phi_\beta(s),
+\]
+uniformly for $s$ in compact subsets of $\R$.
+\end{theorem}
+
+For $\beta=2$ this is the formula of Br\'ezin and Hikami~\cite{BrezinHikami97}, see also Forrester~\cite[(3.42)]{Forrester21}, and it is part of a limit theorem for the whole process $\Tr e^{itH}$~\cite[Theorem~1.2]{Shmalo26}; then
+\begin{equation}\label{eq:Phi2}
+\Phi_2(s)=\frac2\pi\arcsin\frac s2+\frac{s\sqrt{4-s^2}}{2\pi}\quad(0\le s\le2),\qquad\Phi_2(s)=1\quad(s\ge2).
+\end{equation}
+We give a short proof for $\beta=2$ as well, since it is a step towards $\beta=4$. In the normalisation~\eqref{eq:norm} the Heisenberg time at energy $E$ is $2\pi N\rho(E)=N\sqrt{4-E^2}$. Its largest value $t=2N$ is reached at $E=0$, and there the local symplectic form factor $\kappa_4$ has its logarithmic singularity. Theorem~\ref{thm:limit} shows that the average over energies removes this singularity: $V^4_N(2N)/N$ converges to the finite number $\Phi_4(2)$.
+
+\begin{theorem}\label{thm:lower}
+The function $\Phi_4$ is continuous, positive for $s>0$, strictly decreasing on $[2,4]$ and equal to $1$ on $[4,\infty)$; in particular $\Phi_4(2)>1$. Moreover, for $\beta\in\{2,4\}$ and every $a>0$ there is a constant $c_a>0$ with
+\[
+c_aN\le V^\beta_N(t)\le C N\qquad\text{whenever }|t|\ge aN,\ N\ge1 .
+\]
+\end{theorem}
+
+For $\beta=2$ these two bounds also follow from the known limit theorem, which covers every limit of $t/N$~\cite[Theorem~1.2]{Shmalo26}.
+
+Theorem~\ref{thm:main} has the following consequence for general test functions.
+
+\begin{corollary}\label{cor:stat}
+Let $\hat f\in L^1(\R)$ and $f(x)=\int_\R\hat f(t)e^{itx}\,dt$. Then for $\beta\in\{1,2,4\}$ and $N\ge1$,
+\[
+\Var\sum_{j=1}^Nf(\lambda_j)\le C\Bigl(\int_\R|\hat f(t)|\,\min(|t|,N)^{1/2}\,dt\Bigr)^{2}.
+\]
+\end{corollary}
+
+\begin{proof}
+Since $\sum_jf(\lambda_j)-\E\sum_jf(\lambda_j)=\int\hat f(t)\,(Z(t)-\E Z(t))\,dt$, Minkowski's inequality in $L^2$ of the probability space bounds the standard deviation by $\int|\hat f(t)|\,V^\beta_N(t)^{1/2}\,dt$.
+\end{proof}
+
+\leavevmode\phantomsection\label{nt:Ceps}By the Cauchy--Schwarz inequality $\int|\hat f(t)|\,|t|^{1/2}dt$ is at most $C_\epsilon\|f\|_{H^{1+\epsilon}}$ for every $\epsilon>0$.
+
+\subsection{Background}\label{sec:back}
+Two bounds are immediate: $V^\beta_N(t)\le N^2$, and the Poincar\'e inequality gives $V^\beta_N(t)\le 2t^2/\beta$ (see~\eqref{eq:poinc}; for the GOE the latter is also \cite[(2.65)]{LytovaPastur09}).
+
+\leavevmode\phantomsection\label{nt:sob}For a fixed test function $f$ and $N\to\infty$, the centred statistic $\sum_jf(\lambda_j)-\E\sum_jf(\lambda_j)$ is asymptotically Gaussian with a variance given by a double integral of the squared difference quotient of $f$; see Lytova and Pastur~\cite{LytovaPastur09} for the GOE, the GUE and Wigner matrices, and Kopel~\cite{Kopel15} for the optimal regularity condition in the unitary case. For finite $N$, variances of linear statistics of Wigner matrices have been bounded by Sobolev norms of the test function: by the $H^{3/2+\epsilon}$ norm in work of Shcherbina~\cite{Shcherbina11}, and by the $H^{1+\epsilon}$ norm in work of Sosoe and Wong~\cite{SosoeWong13}. The latter authors also proved a bound by the $\dot H^{1/2}\cap L^\infty$ norm for the GUE when the test function is supported inside the bulk; see also Landon and Sosoe~\cite{LandonSosoe22} for bulk test functions and Wigner matrices. For $f(x)=e^{itx}$, the growth in $t$ of the $H^{r}$ norm of a localised version of $f$ is of order $|t|^{r}$, so only the exponent $r=1/2$ corresponds to a bound linear in $|t|$.
+
+For the form factor itself, the physics prediction starts from the sine-kernel limit of the local correlations, which in units of the local Heisenberg time gives $\kappa_2$, $\kappa_4$ and, in the orthogonal case,
+\begin{equation}\label{eq:kappa1}
+\kappa_1(r)=\begin{cases}2r-r\log(1+2r),&r\le1,\\ 2-r\log\dfrac{2r+1}{2r-1},&r\ge1;\end{cases}
+\end{equation}
+\leavevmode\phantomsection\label{nt:ll}see~\cite[(1.3)]{CipolloniErdosSchroder23} for $\kappa_1,\kappa_2$. Adding up these local contributions over the spectrum leads to the average~\eqref{eq:Phi}; this heuristic is stated by Cotler et al.~\cite[(42) and footnote 21]{Cotler17} for all three symmetry classes, and Di Ubaldo et al.~\cite[(1.11) and (1.12)]{DiUbaldo25} record it, crediting earlier authors, as a conjecture for the scaling limit of double-scaled models (their symplectic expression is written as a minimum with the plateau value, which differs from~$\kappa_4$ wherever $\kappa_4>1$). Rigorously, the large-$N$ limit for $t$ of order $N$ was known for the GUE~\cite{BrezinHikami97,Forrester21,Shmalo26}, as was a bound linear in $|t|$, uniform in $N$~\cite{Shmalo26}; see also Okuyama~\cite{Okuyama19} for an exact formula for the $t$-derivative at finite $N$. For Wigner matrices, including the GOE, Cipolloni, Erd\H os and Schr\"oder~\cite{CipolloniErdosSchroder23} obtained the asymptotics of the expectation of $|N^{-1}Z|^2$ when $t\ll N^{5/11}$, and of its variance when $t\ll N^{5/17}$.
+
+The bound of Theorem~\ref{thm:main} is uniform in $N$ and $t$, and Theorem~\ref{thm:limit} covers the times of order $N$ for the GSE. We do not prove that $V^1_N(sN)/N$ converges to $\Phi_1(s)$.
+
+Both orders in Theorem~\ref{thm:main} are optimal. For fixed $N$ one has $V^\beta_N(t)\to N$ as $|t|\to\infty$ (Remark~\ref{rem:plateau}), and for times which are large but small compared with $N$ the bound linear in $t$ is attained up to the constant (Proposition~\ref{prop:lowerconst}). As $t\to0$ it is not, since $V^\beta_N(t)\le2t^2/\beta$.
+
+\subsection{Method}\label{sec:method}
+The eigenvalues are rescaled so that all three ensembles are described by the same Hermite functions. The number $M$ of Hermite functions which enter ($N$ or $2N$), the rescaled time $\tau$ and the plane wave $G(x)=e^{i\tau x}$ are fixed in~\eqref{eq:tau}. Let $P$ be the orthogonal projection of $L^2(\R)$ onto the span of the first $M$ Hermite functions, and use $G$ also for the operator of multiplication by it. The basic quantity is
+\[
+\Lambda_M(\tau)=\|(1-P)GP\|_\HS^2 .
+\]
+It equals $V^2_M(t)$ and is at most $\min(M,|t|)$. For the other two ensembles we prove
+\begin{align}
+V^1_N(t)&=2\Lambda_N-\tau\J_1-a_1^2-3a_2-a_3\qquad(N\text{ even}),\label{eq:introI}\\
+V^4_N(t)&=\tfrac12\Lambda_{2N}-\tfrac\tau4\,\J_4-\Bc,\label{eq:introIV}
+\end{align}
+\leavevmode\phantomsection\label{nt:pvint}and a second identity relates $V^1_N$ for odd $N$ to size $N-1$. Here $\J_1$ and $\J_4$ are principal value integrals $\pv\int m(q)\,dq/q$, in which $m$ is the diagonal of the kernel of an operator built from $P$ and its translate in Fourier space, and $a_1,a_2,a_3,\Bc$ are boundary terms formed with one or two Hermite functions of degree near $M$. A logarithm could arise from the factor $1/q$. It does not, because $\|m'\|_{3/2}\le CM^{1/3}$: this follows from the uniform boundedness of the Hermite partial sum operators on $L^3$ and the decay of $\|\varphi_n\|_3$. The finite-$N$ identities come from de Bruijn's Pfaffian integration formulas~\cite{deBruijn55}.
+
+Section~\ref{sec:tools} contains the facts on Hermite functions and on the two projections. Sections~\ref{sec:gue}--\ref{sec:gse} prove Theorem~\ref{thm:main} for the three ensembles, Section~\ref{sec:limit} proves Theorems~\ref{thm:limit} and~\ref{thm:lower}, and Section~\ref{sec:num} shows numerical computations. A table of notation is at the end.
+
+\section{Hermite functions and two projections}\label{sec:tools}
+
+\subsection{Reductions}
+The density~\eqref{eq:norm} is log-concave on each Weyl chamber, with Hessian of its negative logarithm at least $\beta N/2$. By the Bakry--\'Emery criterion its Poincar\'e constant on symmetric functions is at most $2/(\beta N)$; applying this to the real and imaginary parts of $Z$ and adding gives
+\begin{equation}\label{eq:poinc}
+V^\beta_N(t)\le\frac{2t^2}{\beta},\qquad\text{and also}\qquad V^\beta_N(t)\le N^2 .
+\end{equation}
+The function $V^\beta_N$ is even in $t$. If $|t|\le1$, or if $N\le16$, then~\eqref{eq:poinc} gives $V^\beta_N(t)\le32\min(|t|,N)$. \emph{In the proofs of upper bounds we may therefore assume $t\ge1$ and $N\ge17$.} The letter \leavevmode\phantomsection\label{nt:C}$C$ denotes a positive absolute constant whose value may change from line to line.
+
+\subsection{Conventions}
+\leavevmode\phantomsection\label{nt:phi}Let $\varphi_k$, $k\ge0$, be the Hermite functions, orthonormal in $L^2(\R)$, with $\varphi_k(x)e^{x^2/2}$ a polynomial of degree $k$ with positive leading coefficient. Let $\Hc_M:=\operatorname{span}(\varphi_0,\dots,\varphi_{M-1})$. Let $D=d/dx$, so that~\cite[\S18.9]{DLMF}
+\begin{equation}\label{eq:rec}
+D\varphi_k=\sqrt{\tfrac k2}\,\varphi_{k-1}-\sqrt{\tfrac{k+1}2}\,\varphi_{k+1},\qquad x\varphi_k=\sqrt{\tfrac k2}\,\varphi_{k-1}+\sqrt{\tfrac{k+1}2}\,\varphi_{k+1}.
+\end{equation}
+\leavevmode\phantomsection\label{nt:pair}We use two pairings, $\pr fg:=\int_\R fg$ (no conjugation) and $\ip fg:=\int_\R\bar fg$, and write $\|\cdot\|$ for the $L^2$ norm (and the operator norm on $L^2$), $\|\cdot\|_p$ for the $L^p$ norm, $\|\cdot\|_\HS$ and $\|\cdot\|_\trn$ for the Hilbert--Schmidt and trace norms. Let $P_Mf:=\sum_{k<M}\pr{\varphi_k}f\varphi_k$; it is defined for bounded $f$ as well, and $\pr{P_Mf}g=\pr f{P_Mg}$. Let $P_M^\perp:=1-P_M$, and let \leavevmode\phantomsection\label{nt:KM}$K_M(x,y):=\sum_{k<M}\varphi_k(x)\varphi_k(y)$ be its kernel, with $K_M(x):=K_M(x,x)$. For $f\in L^1(\R)$ let
+\begin{equation}\label{eq:eps}
+\eps f(x):=\tfrac12\int_\R\sgn(x-y)f(y)\,dy .
+\end{equation}
+Then $D\eps f=f$, $\|\eps f\|_\infty\le\frac12\|f\|_1$, and $\pr{\eps f}g=-\pr f{\eps g}$ for $f,g\in L^1$. \leavevmode\phantomsection\label{nt:tensor}For functions $a,b$ let $(a\otimes b)f:=a\,\pr bf$, and let $[A,B]:=AB-BA$, $\{A,B\}:=AB+BA$. \leavevmode\phantomsection\label{nt:F}Let $\Fo f(q):=(2\pi)^{-1/2}\int e^{-iqx}f(x)\,dx$; then $\Fo\varphi_k=(-i)^k\varphi_k$, so $\Fo$ commutes with $P_M$, and $\Fo(\eps f)=\pv\,\Fo f(q)/(iq)$. A function in the Schwartz space is called a Schwartz function. The Hermite coefficients of a Schwartz function $h$ decay faster than any power, so by Lemma~\ref{lem:chr} its Hermite expansion converges in $L^1$. Consequently $\pr{g}{h}=\sum_l\pr g{\varphi_l}\pr{\varphi_l}h$ for every bounded $g$; this is used with $g=\eps\varphi_k$, which for even $k$ is bounded but not square integrable.
+
+\leavevmode\phantomsection\label{nt:tau}Let $M:=N$ for $\beta=1,2$ and $M:=2N$ for $\beta=4$, and put
+\begin{equation}\label{eq:tau}
+x_j:=\lambda_j\sqrt{M/2},\qquad\tau:=t\sqrt{2/M},\qquad G(x):=e^{i\tau x},\qquad G^*(x):=e^{-i\tau x}.
+\end{equation}
+Then $Z=\sum_jG(x_j)$, and by~\eqref{eq:norm} the density of $(x_1,\dots,x_N)$ is proportional to $\prod_{j<k}|x_j-x_k|^\beta$ times $e^{-\sum x_j^2/2}$ for $\beta=1$, and times $e^{-\sum x_j^2}$ for $\beta=2,4$. We use the letters $G$, $G^*$ also for the operators of multiplication. In the rest of this section $M$ is an arbitrary positive integer, and $\tau$, $G$ are given by the same formulas.
+
+\subsection{Two facts from the theory of Hermite expansions}
+\begin{lemma}\label{lem:hermite}
+\textup{(a)} The partial sum operators are uniformly bounded on $L^3$:
+\begin{equation}\label{eq:AW}
+A:=\sup_{M\ge1}\|P_M\|_{L^3\to L^3}<\infty .
+\end{equation}
+\textup{(b)} For all $n\ge0$,
+\begin{equation}\label{eq:L3}
+\|\varphi_n\|_3\le C(n+1)^{-1/12},\qquad\|\varphi_n\|_\infty\le C(n+1)^{-1/12},\qquad\|\varphi_n'\|_\infty\le C(n+1)^{5/12}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+(a) For $f\in L^p(\R)$ one has $P_Mf\to f$ in $L^p$ for all $f$ precisely when $4/3<p<4$; this is a theorem of Askey and Wainger~\cite{AskeyWainger65}, in the form stated in~\cite[Theorem~3]{KonigH92}. Apply the Banach--Steinhaus theorem with $p=3$.
+
+(b) The first two bounds are the one-dimensional cases $p=3,\infty$ of the eigenfunction estimates of Koch and Tataru~\cite[Corollary~3.2]{KochTataru05}, the eigenvalue being $2n+1$; see also Thangavelu~\cite{Thangavelu93}, as quoted in~\cite[Lemma~2.1]{CardonaRuzhansky18}. The third follows from the second and~\eqref{eq:rec}.
+\end{proof}
+
+\subsection{Elementary estimates}
+\begin{lemma}\label{lem:eps}
+For all $j,k\ge0$,
+\begin{equation}\label{eq:epsbound}
+\bigl|\pr{\varphi_j}{\eps\varphi_k}\bigr|\le 2\,\bigl((j+1)(k+1)\bigr)^{-1/4}.
+\end{equation}
+If $j$ is even and $k$ is odd, then $\pr{\varphi_j}{\eps\varphi_k}=0$ unless $j<k$; it also vanishes if $j,k$ have the same parity. For odd $k$ one has $\eps\varphi_k\in\Hc_k$ and $\|\eps\varphi_k\|\le2$.
+\end{lemma}
+
+\begin{proof}
+Apply $\eps$ to~\eqref{eq:rec}. One gets $\eps\varphi_1=-\sqrt2\,\varphi_0$ and $\eps\varphi_{2m+1}=(\sqrt m\,\eps\varphi_{2m-1}-\varphi_{2m})/\sqrt{m+1/2}$. Hence $\eps\varphi_{2m+1}$ is a combination of $\varphi_0,\varphi_2,\dots,\varphi_{2m}$, and the coefficient of $\varphi_{2i}$ is $-\varrho_m/(\varrho_i\sqrt{i+1/2})$, where \leavevmode\phantomsection\label{nt:bm}$\varrho_m:=\prod_{l=1}^m\sqrt{l/(l+1/2)}$. Since
+\[
+\frac{2l-1}{2l+1}\le\Bigl(\frac{2l}{2l+1}\Bigr)^2\le\frac{l}{l+1},
+\]
+multiplication over $l\le m$ gives $(2m+1)^{-1/4}\le \varrho_m\le(m+1)^{-1/4}$. For $k=2m+1$ and $j=2i\le 2m$ this yields
+\[
+|\pr{\varphi_j}{\eps\varphi_k}|\le\Bigl(\frac{2i+1}{m+1}\Bigr)^{1/4}\frac{\sqrt2}{\sqrt{2i+1}}=2^{3/4}\bigl((j+1)(k+1)\bigr)^{-1/4}.
+\]
+All other pairs with $k$ odd give zero. The case of $k$ even follows by antisymmetry if $j$ is odd, and by parity if $j$ is even. Finally,
+$\|\eps\varphi_{2m+1}\|^2\le\sum_{i\le m}2\,\bigl((m+1)(2i+1)\bigr)^{-1/2}\le 2\sqrt2$.
+\end{proof}
+
+\begin{lemma}\label{lem:point}
+Let $n\ge1$. If $x^2\le(2-\delta)n$ with $0<\delta\le1$, then $|\varphi_n(x)|\le C_\delta n^{-1/4}$. If $|x|\le\sqrt n$, then $|\varphi_n(x)|\le Cn^{-1/4}$ and $|\varphi_n'(x)|\le Cn^{1/4}$. Moreover $\bigl|\int\varphi_n\bigr|\ge c_0n^{-1/4}$ for even $n\ge2$, with an absolute constant \leavevmode\phantomsection\label{nt:c0}$c_0>0$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:energy}Since $\varphi_n''=(x^2-2n-1)\varphi_n$, the function $\mathcal E(x)=(2n+1-x^2)\varphi_n^2+\varphi_n'^2$ satisfies $\mathcal E'=-2x\varphi_n^2$, so $\mathcal E(x)\le\mathcal E(0)$. The values of $\varphi_n(0)$ and $\varphi_n'(0)$ are explicit and give $\mathcal E(0)\le C\sqrt n$. This proves the upper bounds. For the last claim, $\int\varphi_{n}=\sqrt{2\pi}\,(\Fo\varphi_n)(0)$ has modulus $\sqrt{2\pi}\,|\varphi_n(0)|\ge c_0n^{-1/4}$.
+\end{proof}
+
+\begin{lemma}\label{lem:chr}
+For all $M\ge1$ and $x\in\R$ we have $K_M(x)\le C\sqrt M$ and $K_M(x)\le Ce^{M-0.46\,x^2}$. For $f\in\Hc_M$ we have $\|f\|_1\le CM^{1/4}\|f\|$ and $\|f'\|\le\sqrt{2M}\,\|f\|$.
+\end{lemma}
+
+\begin{proof}
+By Mehler's formula~\cite[18.18.28]{DLMF},
+\[
+\sum_{k\ge0}r^k\varphi_k(x)^2=\frac{1}{\sqrt{\pi(1-r^2)}}\exp\Bigl(-\frac{1-r}{1+r}x^2\Bigr)\qquad(0\le r<1),
+\]
+and $K_M(x)\le r^{-M}$ times the left side. Take $r=1-1/M$ (for $M\ge2$) for the first bound and $r=1/e$ for the second. For $f\in\Hc_M$, \eqref{eq:rec} gives $\|xf\|^2+\|f'\|^2\le(2M-1)\|f\|^2$, and by the Cauchy--Schwarz inequality
+\[
+\|f\|_1\le\Bigl(\int\frac{dx}{1+x^2/M}\Bigr)^{1/2}\Bigl(\|f\|^2+\frac{\|xf\|^2}{M}\Bigr)^{1/2}.\qedhere
+\]
+\end{proof}
+
+\subsection{The compressed derivative}
+\leavevmode\phantomsection\label{nt:cu}In this and the following subsections we write $P:=P_M$, $P^\perp:=1-P$, and
+\begin{equation}\label{eq:cuw}
+c:=\sqrt{M/2},\quad u:=\varphi_{M-1},\quad u^+:=\varphi_M,\quad w:=\eps u,\quad w^+:=\eps u^+ .
+\end{equation}
+By~\eqref{eq:rec},
+\begin{equation}\label{eq:DP}
+[D,P]=-c\,\bigl(u^+\otimes u+u\otimes u^+\bigr),\qquad[x,P]=c\,\bigl(u^+\otimes u-u\otimes u^+\bigr).
+\end{equation}
+
+\begin{lemma}\label{lem:inverse}
+Let $M\ge2$ be even, $D_M:=PDP$ on $\Hc_M$ and $\Ec:=P\eps P$ on $\Hc_M$.
+\begin{enumerate}
+\item[\textup{(a)}] $Pw^+=0$, $w\in\Hc_M$ and $\Ec u=w$.
+\item[\textup{(b)}] $\Ec$ is the inverse of $D_M$.
+\item[\textup{(c)}] If $h$ is bounded with bounded derivative, then $PDP^\perp h=c\,u\,\pr{u^+}h$, that is, $D_MPh=PDh-c\,u\,\pr{u^+}h$.
+\item[\textup{(d)}] For a Schwartz function $h$, $D_MP\eps h=Ph+c\,u\,\pr{w^+}h$.
+\item[\textup{(e)}] If $h$ is a Schwartz function with $Ph=0$, then $P\eps h=c\,w\,\pr{w^+}h$.
+\item[\textup{(f)}] For $k\in\Hc_M$, $\eps D_Mk=k+c\,\pr uk\,w^+$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For odd $j<M$, $\pr{\varphi_j}{w^+}=-\pr{\eps\varphi_j}{u^+}=0$ since $\eps\varphi_j\in\Hc_j$; for even $j$ it vanishes by parity. Since $M-1$ is odd, $w\in\Hc_{M-1}$ by Lemma~\ref{lem:eps}.
+
+\leavevmode\phantomsection\label{nt:kron}(b) For $k<M$, $\varphi_k=\eps D\varphi_k$, and by~\eqref{eq:rec}, $D\varphi_k=PD\varphi_k-c\,\delta_{k,M-1}u^+$. Apply $P$ and use (a): $\varphi_k=P\eps PD\varphi_k$.
+
+(c) Integrating by parts, $\pr{\varphi_k}{DP^\perp h}=-\pr{D\varphi_k}{P^\perp h}=c\,\delta_{k,M-1}\pr{u^+}{h}$ for $k<M$.
+
+(d) Use (c) with $\eps h$: $D_MP\eps h=PD\eps h-c\,u\,\pr{u^+}{\eps h}=Ph+c\,u\,\pr{w^+}h$.
+
+(e) Apply $\Ec$ to (d) and use (a).
+
+(f) Write $D_Mk=Dk-P^\perp Dk$, where $P^\perp Dk=-c\,\pr uk\,u^+$ by~\eqref{eq:rec}.
+\end{proof}
+
+\subsection{The plane wave}
+\begin{lemma}\label{lem:spread}
+For all $k\ge0$ and $\tau\in\R$,
+\[
+\sum_{j\ge0}(j-k)^2\,|\ip{\varphi_j}{G\varphi_k}|^2=\tau^2\bigl(k+\tfrac12\bigr)+\frac{\tau^4}4,
+\]
+and the same holds with $G^*$ in place of $G$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:Nhat}Let $\hat p=-iD$ and $\hat n=(x^2+\hat p^2-1)/2$, so that $\hat n\varphi_j=j\varphi_j$. One has $G^*\hat nG=\hat n+\tau\hat p+\tau^2/2$, hence $(\hat n-k)G\varphi_k=G(\tau\hat p+\tau^2/2)\varphi_k$. Take norms and use $\ip{\varphi_k}{\hat p\varphi_k}=0$ and $\|\hat p\varphi_k\|^2=k+1/2$. Replace $\tau$ by $-\tau$ for $G^*$.
+\end{proof}
+
+\begin{corollary}\label{cor:spread}
+Let $M\ge16$, $1\le t\le M$, $|\tau|\le t\sqrt{2/M}$, $0\le k\le M+1$, and let \leavevmode\phantomsection\label{nt:gj}$g_j:=|\pr{\varphi_j}{G\varphi_k}|$ or $g_j:=|\pr{\varphi_j}{G^*\varphi_k}|$. Then
+\begin{enumerate}
+\item[\textup{(i)}] $\sum_jg_j\le C\sqrt t$;
+\item[\textup{(ii)}] if moreover $k\ge M/2$, then $\sum_jg_j(j+1)^{-1/4}\le C\sqrt t\,M^{-1/4}$;
+\item[\textup{(iii)}] if moreover $k\ge M-1$, then $\sum_{j<M/2}g_j^2\le Ct^2/M^2$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Under these assumptions $\tau^2(k+\frac12)+\tau^4/4\le Ct^2$. Since $\sum g_j^2=1$, Lemma~\ref{lem:spread} gives $\sum_j\bigl(1+(j-k)^2/t^2\bigr)g_j^2\le C$. Now (i) follows from the Cauchy--Schwarz inequality and $\sum_{r\in\mathbb Z}(1+r^2/t^2)^{-1}\le1+\pi t$. In (iii), $|j-k|\ge M/4$. In (ii) the terms with $j\ge M/4$ are bounded by (i). For $j<M/4$ we have $|j-k|\ge M/4$, so $\sum_{j<M/4}g_j^2\le Ct^2/M^2$, while $\sum_{j<M/4}(j+1)^{-1/2}\le C\sqrt M$. Hence $\sum_{j<M/4}g_j(j+1)^{-1/4}\le C\,t\,M^{-3/4}\le C\sqrt t\,M^{-1/4}$.
+\end{proof}
+
+\begin{lemma}\label{lem:split}
+Let $h\in L^2$ with $\|h\|\le1$, let $0<q_0\le q_1$, let $h$ be bounded by $B_0$ on $(-q_1,q_1)$ and $h'$ by $B_1$ on $(-q_0,q_0)$, and let $f:=\Fo^{-1}\bigl[\pv h(q)/(iq)\bigr]$. Then $f=f_\infty+f_2$ with $\|f_\infty\|_\infty\le C|h(0)|$ and $\|f_2\|\le B_1\sqrt{2q_0}+B_0\sqrt{2/q_0}+1/q_1$.
+\end{lemma}
+
+\begin{proof}
+Split
+\[
+\frac{h(q)}{q}=h(0)\frac{1_{|q|<q_0}}{q}+\frac{(h(q)-h(0))1_{|q|<q_0}}{q}+\frac{h(q)1_{q_0\le|q|<q_1}}{q}+\frac{h(q)1_{|q|\ge q_1}}{q}.
+\]
+The last three terms have the stated $L^2$ norms. The inverse transform of the first is a constant multiple of $h(0)\int_0^{q_0x}\frac{\sin r}{r}dr$, which is bounded by $C|h(0)|$.
+\end{proof}
+
+\begin{lemma}\label{lem:proj}
+Let $n\ge16$, $1\le m\le2n$, and let \leavevmode\phantomsection\label{nt:Gpm}$G_\pm$ be $G$ or $G^*$.
+\begin{enumerate}
+\item[\textup{(i)}] For every real $\tau$, $\|P_m(G_\pm\,\eps\varphi_n)\|\le C$.
+\item[\textup{(ii)}] If $|\tau|\le\sqrt n/2$, then $\|P_m\,\eps(G_\pm\varphi_n)\|\le C$.
+\item[\textup{(iii)}] For every real $\tau$, $\|P_m\,\eps(G_\pm\varphi_n)\|\le Cn^{1/6}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In each case we apply Lemma~\ref{lem:split} to a function $f$ and a multiplier $U$ with $|U|\le1$. By Lemma~\ref{lem:chr}, for every unit vector $v\in\Hc_m$,
+\begin{equation}\label{eq:splitbound}
+|\pr{vU}f|\le\|f_2\|+\|f_\infty\|_\infty\|v\|_1\le\|f_2\|+Cn^{1/4}\|f_\infty\|_\infty .
+\end{equation}
+(i) Take $f=\eps\varphi_n$, $U=G_\pm$, $h=(-i)^n\varphi_n$, $q_0=n^{-1/2}$, $q_1=\sqrt n/2$. By Lemma~\ref{lem:point}, $B_0\le Cn^{-1/4}$ and $B_1\le Cn^{1/4}$, so the right side of~\eqref{eq:splitbound} is bounded.
+
+(ii) Now take $f=\eps(G_\pm\varphi_n)$, $U=1$. Here $h(q)=(-i)^n\varphi_n(q\mp\tau)$. If $|q|,|\tau|\le\sqrt n/2$ then $|q\mp\tau|\le\sqrt n$, so the same $q_0,q_1,B_0,B_1$ serve.
+
+(iii) The same $f$, $U$, $h$, with $q_0=n^{-1/2}$, $q_1=\sqrt n$. By~\eqref{eq:L3}, $B_0\le Cn^{-1/12}$ and $B_1\le Cn^{5/12}$. Thus $\|f_2\|\le Cn^{1/6}$ and $n^{1/4}\|f_\infty\|_\infty\le Cn^{1/6}$.
+\end{proof}
+
+\begin{lemma}\label{lem:diag}
+Let $n\ge17$ and $k,l\in\{n-1,n\}$. Then $|\pr{\eps\varphi_k}{G_\pm\varphi_l}|\le Cn^{-1/6}$ for every real $\tau$.
+\end{lemma}
+
+\begin{proof}
+It suffices to treat $G$. By the Plancherel theorem the modulus of the pairing equals $\bigl|\pv\int f(q)\,dq/q\bigr|$ with $f(q):=\varphi_k(q)\varphi_l(q-\tau)$. Let $q_0=n^{-1/2}$ and $q_1=\sqrt n/2$. On $|q|<q_0$, Lemma~\ref{lem:point} and~\eqref{eq:L3} give $|f'(q)|\le C(n^{1/4}n^{-1/12}+n^{-1/4}n^{5/12})=2Cn^{1/6}$, so
+\[
+\Bigl|\pv\int_{-q_0}^{q_0}\frac{f(q)}{q}dq\Bigr|=\Bigl|\int_0^{q_0}\frac{f(q)-f(-q)}{q}dq\Bigr|\le 2q_0\sup_{|q|<q_0}|f'|\le Cn^{-1/3}.
+\]
+On $q_0\le|q|<q_1$ we have $|\varphi_k(q)|\le Cn^{-1/4}$, and by H\"older's inequality
+\[
+\int_{|q|\ge q_0}\frac{|\varphi_l(q-\tau)|}{|q|}dq\le\|\varphi_l\|_3\Bigl(\int_{|q|\ge q_0}|q|^{-3/2}dq\Bigr)^{2/3}\le Cn^{-1/12}q_0^{-1/3}=Cn^{1/12},
+\]
+so this part is at most $Cn^{-1/6}$. The part $|q|\ge q_1$ is at most $\|\varphi_k\|\,\|\varphi_l\|/q_1=2n^{-1/2}$.
+\end{proof}
+
+\subsection{The projection and its translate}
+\leavevmode\phantomsection\label{nt:T}Let $(\Tc h)(q):=h(q-\tau)$ and $Q:=\Tc P\Tc^{-1}$, the projection onto the span of $\varphi_j(\cdot-\tau)$, $j<M$. Then $\Fo G\Fo^{-1}=\Tc$. Put
+\begin{equation}\label{eq:Lambda}
+\Lambda_M(\tau):=\|P^\perp GP\|_\HS^2=M-\|PGP\|_\HS^2=M-\tr(PQ).
+\end{equation}
+
+\begin{lemma}\label{lem:Lambda}
+$0\le\Lambda_M(\tau)\le\min(M,c\,|\tau|)$. For $\tau$ as in~\eqref{eq:tau} this is $\Lambda_M\le\min(M,|t|)$.
+\end{lemma}
+
+\begin{proof}
+The bound by $M$ is clear. The commutator $[x,P]$ has rank two and, by~\eqref{eq:DP}, its two singular values equal $c$. Differentiating $e^{-irx}Pe^{irx}$ in $r$ therefore gives $\|G^*PG-P\|_\trn\le|\tau|\,\|[x,P]\|_\trn=2c|\tau|$. On the other hand $2\Lambda_M=\|G^*PG-P\|_\HS^2\le\|G^*PG-P\|_\trn$, because $G^*PG-P$, a difference of projections, has norm at most one.
+\end{proof}
+
+\begin{lemma}\label{lem:sep}
+If $|\tau|\ge3\sqrt{2M}$, then $\tr(PQ)\le Ce^{-\tau^2/20}$ and $K_{M+1}(x)\le Ce^{-x^2/3}$ for $|x|\ge3|\tau|/4$.
+\end{lemma}
+
+\begin{proof}
+Let $\tau>0$. For $j,k<M$, splitting the integral $\pr{\varphi_j}{\Tc\varphi_k}$ at $q=\tau/2$ and using the parity of $\varphi_k$,
+\[
+|\pr{\varphi_j}{\Tc\varphi_k}|^2\le 2\int_{\tau/2}^\infty(\varphi_j^2+\varphi_k^2).
+\]
+Summing over $j,k$ gives $\tr(PQ)\le4M\int_{\tau/2}^\infty K_M$. By Lemma~\ref{lem:chr} and $M\le\tau^2/18$, this is at most $CMe^{M-0.115\tau^2}\le Ce^{-\tau^2/20}$. The second claim follows from $K_{M+1}(x)\le Ce^{M+1-0.46x^2}$, since $x^2\ge 10M$.
+\end{proof}
+
+The next estimate is the main one. Define two nonnegative functions,
+\begin{equation}\label{eq:mm}
+m_1:=\text{diagonal of the kernel of }P^\perp QP^\perp,\qquad m_4:=\text{diagonal of the kernel of }P(1-Q)P,
+\end{equation}
+and \leavevmode\phantomsection\label{nt:Jb}$\J_\beta:=\pv\int_\R m_\beta(q)\,dq/q$ for $\beta\in\{1,4\}$. Both have $\int m_\beta=\Lambda_M(\tau)$.
+
+\begin{proposition}\label{prop:pv}
+For all $M\ge2$, all $\tau\in\R$ and $\beta\in\{1,4\}$ we have $\|m_\beta'\|_{3/2}\le CM^{1/3}$ and, for every $\delta>0$,
+\begin{equation}\label{eq:near}
+\Bigl|\pv\int_{-\delta}^{\delta}\frac{m_\beta(q)}{q}dq\Bigr|\le\|m_\beta'\|_{3/2}\,(12\,\delta)^{1/3}.
+\end{equation}
+Consequently $|\J_\beta|\le C\sqrt M$.
+\end{proposition}
+
+\begin{proof}
+The derivative of the diagonal of a kernel is the diagonal of the kernel of the commutator with $D$. We have $[D,Q]=\Tc[D,P]\Tc^{-1}$. Expanding the commutator of the product by means of~\eqref{eq:DP}, and using that $P$ and $Q$ are real symmetric, one finds
+\begin{align}
+m_1'&=2c\,\bigl[u^+\cdot P^\perp Qu+u\cdot P^\perp Qu^+-(P^\perp\Tc u^+)(P^\perp\Tc u)\bigr],\label{eq:m1}\\
+m_4'&=2c\,\bigl[(P\Tc u^+)(P\Tc u)-u^+\cdot P(1-Q)u-u\cdot P(1-Q)u^+\bigr].\label{eq:m4}
+\end{align}
+Translations are isometries of $L^3$, so $\|Q\|_{L^3\to L^3}\le A$, while $\|P^\perp\|_{L^3\to L^3}$ and $\|1-Q\|_{L^3\to L^3}$ are at most $1+A$. By H\"older's inequality and~\eqref{eq:L3},
+\[
+\|m_\beta'\|_{3/2}\le C\,c\,\|u^+\|_3\|u\|_3\le C\,M^{1/2}M^{-1/6}=CM^{1/3}.
+\]
+Since
+\[
+\Bigl|\pv\int_{-\delta}^\delta\frac{m_\beta(q)}qdq\Bigr|\le\int_0^\delta\frac{|m_\beta(q)-m_\beta(-q)|}{q}dq\le\int_{-\delta}^{\delta}|m_\beta'(r)|\log\frac{\delta}{|r|}\,dr
+\]
+and $\int_{-\delta}^{\delta}\log^3(\delta/|r|)\,dr=12\,\delta$, H\"older's inequality gives~\eqref{eq:near}. Finally take $\delta=\sqrt M$; the rest of the integral is at most $\int m_\beta/\delta\le\sqrt M$.
+\end{proof}
+
+\section{The unitary ensemble}\label{sec:gue}
+
+\begin{proposition}\label{prop:gue}
+For all $N\ge1$ and $t\in\R$, $V^2_N(t)=\Lambda_N(\tau)\le\min(N,|t|)$, with $\tau$ as in~\eqref{eq:tau}.
+\end{proposition}
+
+\begin{proof}
+The points $x_j$ of~\eqref{eq:tau} form the determinantal process with kernel $K_N(x,y)$. Hence, here with $M=N$,
+\[
+\Var\sum_{j}G(x_j)=\int|G|^2K_N(x)\,dx-\iint G(x)\overline{G(y)}K_N(x,y)^2\,dx\,dy=N-\|PGP\|_\HS^2 .
+\]
+This is $\Lambda_N(\tau)$ by~\eqref{eq:Lambda}; apply Lemma~\ref{lem:Lambda}.
+\end{proof}
+
+This proves the first inequality of Theorem~\ref{thm:main} for $\beta=2$, with $C=1$; the sharper one is~\cite[Theorem~2.2]{Shmalo26}.
+
+\section{The orthogonal ensemble, even size}\label{sec:even}
+
+\leavevmode\phantomsection\label{nt:even}In this section $N=M\ge16$ is even, $t\ge1$, and $\tau$, $P$, $c$, $u$, $u^+$, $w$, $w^+$ are as in~\eqref{eq:tau} and~\eqref{eq:cuw}; $\Hc:=\Hc_M$. For an operator $O$ let $[O]$ be the matrix $\bigl(\pr{\varphi_j}{O\varphi_k}\bigr)_{j,k<M}$, and $\tr_{\Hc}O:=\tr[O]$.
+
+\subsection{The determinant}
+For bounded $W$ near $1$, de Bruijn's formula~\cite[(4.3)--(4.5)]{deBruijn55} gives
+\begin{equation}\label{eq:debruijn}
+\Bigl(\E\prod_{j=1}^NW(x_j)\Bigr)^2=\frac{\det\Gamma(W)}{\det\Gamma(1)},\qquad \Gamma(W)_{jk}:=\pr{W\varphi_j}{\eps(W\varphi_k)},\quad j,k<N.
+\end{equation}
+\leavevmode\phantomsection\label{nt:s}Let $W=e^{\xi G+\xi'G^*}$, and write $\partial,\partial'$ for the derivatives in $\xi,\xi'$ at $\xi=\xi'=0$. Then
+\begin{equation}\label{eq:gen}
+V^1_N(t)=\partial\partial'\log\E\prod_jW(x_j)=\tfrac12\,\partial\partial'\log\det \Gamma(W).
+\end{equation}
+
+\leavevmode\phantomsection\label{nt:Pi}For $h\in L^1$ let $\Pi h:=D_MP\eps h$. By Lemma~\ref{lem:inverse}(d), $\Pi=P+c\,u\otimes w^+$ on Schwartz functions.
+
+\begin{lemma}\label{lem:alg}
+Let $h$ be a Schwartz function and \leavevmode\phantomsection\label{nt:epsperp}$\eps^\perp:=P^\perp\eps P^\perp$.
+\begin{enumerate}
+\item[\textup{(a)}] $\eps h-\eps\Pi h=\eps^\perp h$.
+\item[\textup{(b)}] If $Ph=0$, then $\eta:=\eps^\perp h$ is bounded, $P\eta=0$ and $D\eta=h-c\,u\,\pr{w^+}h$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $\eps u=w$, $\eps h-\eps\Pi h=\eps P^\perp h-c\,w\,\pr{w^+}h$. By Lemma~\ref{lem:inverse}(e) and (a), $P\eps P^\perp h=c\,w\,\pr{w^+}{P^\perp h}=c\,w\,\pr{w^+}h$.
+
+(b) By Lemma~\ref{lem:inverse}(e), $\eta=\eps h-c\,w\,\pr{w^+}h$. Differentiate.
+\end{proof}
+
+\subsection{An exact identity}
+Let
+\begin{equation}\label{eq:scalars}
+\begin{gathered}
+\gamma_j:=P^\perp G^*\varphi_j,\qquad J:=\sum_{j<M}\ip{\gamma_j}{i\eps\gamma_j},\qquad a_1:=c\,\pr{w^+}{Gu},\\
+a_2:=c\,\pr{w^+}{GPG^*u},\qquad a_3:=c\,\pr{P^\perp Gu^+}{\eps P^\perp G^*u}.
+\end{gathered}
+\end{equation}
+
+\begin{proposition}\label{prop:I}
+The numbers $J,a_1,a_2$ are real, $J=-\J_1$, and
+\begin{equation}\label{eq:I}
+V^1_N(t)=2\Lambda_N+\tau J-a_1^2-3a_2-a_3 .
+\end{equation}
+In particular~\eqref{eq:introI} holds.
+\end{proposition}
+
+\begin{proof}
+\emph{The number $J$.} By the Plancherel theorem $J=\sum_j\pv\int|\Fo\gamma_j|^2dq/q$, and $|\Fo\gamma_j(q)|=|P^\perp\Tc^{-1}\varphi_j(q)|$. The reflection $q\mapsto-q$ commutes with $P$ and turns $\Tc^{-1}$ into $\Tc$. Therefore
+\[
+\sum_{j<M}|P^\perp\Tc^{-1}\varphi_j(-q)|^2=m_1(q),
+\]
+and hence $J=-\J_1$.
+
+\emph{Step 1.} From~\eqref{eq:debruijn}, $\partial \Gamma=[\{G,\eps\}]$, $\partial'\Gamma=[\{G^*,\eps\}]$ and, since $GG^*=1$, $\partial\partial'\Gamma=2\Gamma(1)+[G\eps G^*+G^*\eps G]$. Lemma~\ref{lem:inverse}(b) gives $\Gamma(1)^{-1}=[D_M]=:\Dm$. So~\eqref{eq:gen} reads
+\begin{equation}\label{eq:step1}
+V^1_N=N+\tfrac12\tr\bigl(\Dm[G\eps G^*+G^*\eps G]\bigr)-\tfrac12\tr\bigl(\Dm[\{G,\eps\}]\,\Dm[\{G^*,\eps\}]\bigr).
+\end{equation}
+\leavevmode\phantomsection\label{nt:transp}The transposes are $\Dm^{T}=-\Dm$, $[G\eps G^*]^T=-[G^*\eps G]$ and $[G\eps]^T=-[\eps G]$. Since a trace is invariant under transposition and cyclic permutation, the two terms of the first trace are equal. Among the four terms of the second, $\tr(\Dm[G\eps]\Dm[G^*\eps])$ and $\tr(\Dm[\eps G]\Dm[\eps G^*])$ are equal to each other, and so are $\tr(\Dm[G\eps]\Dm[\eps G^*])$ and $\tr(\Dm[\eps G]\Dm[G^*\eps])$. Moreover $\Dm[\eps G]$ is the matrix of $v\mapsto\Pi(Gv)$ on $\Hc$. Hence, with Lemma~\ref{lem:alg}(a),
+\begin{equation}\label{eq:twotraces}
+V^1_N=N+\tr_{\Hc}\bigl(D_MPG\,\eps^\perp G^*\bigr)-\tr_{\Hc}\bigl(\Pi G\,\Pi G^*\bigr).
+\end{equation}
+
+\emph{Step 2.} Insert $\Pi=P+c\,u\otimes w^+$ and expand. The first term is $\|PGP\|_\HS^2=N-\Lambda_N$. The two mixed terms are $c\pr{w^+}{G^*PGu}$ and $c\pr{w^+}{GPG^*u}$. The last is $c^2\pr{w^+}{Gu}\pr{w^+}{G^*u}$. Now $u$ and $w^+$ are odd, and the reflection $x\mapsto-x$ exchanges $G$ and $G^*$ and commutes with $P$. So $c\pr{w^+}{G^*u}=a_1$ and $c\pr{w^+}{G^*PGu}=a_2$; comparing with the complex conjugates shows that $a_1$ and $a_2$ are real. Therefore
+\[
+\tr_{\Hc}(\Pi G\Pi G^*)=N-\Lambda_N+2a_2+a_1^2.
+\]
+
+\leavevmode\phantomsection\label{nt:eta}\emph{Step 3.} Let $\eta:=\eps^\perp h$ with a Schwartz function $h$, $Ph=0$. By Lemma~\ref{lem:inverse}(c), applied to $G\eta$, and by Lemma~\ref{lem:alg}(b),
+\[
+D_MP(G\eta)=PD(G\eta)-c\,u\,\pr{u^+}{G\eta}=PGh+i\tau PG\eta-c\,PGu\,\pr{w^+}h-c\,u\,\pr{u^+}{G\eta}.
+\]
+Take $h=\gamma_j$, pair with $\varphi_j$ and sum over $j<M$. The first term gives $\sum_j\|\gamma_j\|^2=\Lambda_N$. The second gives $i\tau\sum_j\ip{\gamma_j}{\eps\gamma_j}=\tau J$. The third gives $-c\pr{w^+}{P^\perp G^*PGu}=-c\pr{w^+}{G^*PGu}=-a_2$, by Lemma~\ref{lem:inverse}(a). The fourth gives $-c\,\pr{u^+}{G\eps^\perp P^\perp G^*u}=-a_3$. Hence the first trace in~\eqref{eq:twotraces} equals $\Lambda_N+\tau J-a_2-a_3$. Subtracting the result of Step~2 gives~\eqref{eq:I}.
+\end{proof}
+
+\subsection{The boundary terms and large times}
+\begin{lemma}\label{lem:SR}
+For $t\ge1$ we have $|a_2|\le Ct$ and $|a_3|\le Ct$. For $t\ge N$ we have $|a_2|\le C\sqrt N$ and $|a_3|\le CN$.
+\end{lemma}
+
+\begin{proof}
+\emph{The case $t\le N$.} We have $a_2=c\sum_{j<M}\pr{w^+}{G\varphi_j}\pr{\varphi_j}{G^*u}$. In the Hermite expansion of $\pr{w^+}{G\varphi_j}$ only the $\varphi_l$ with $l>M$ contribute, and $|\pr{w^+}{\varphi_l}|\le 2M^{-1/2}$ by Lemma~\ref{lem:eps}. Corollary~\ref{cor:spread}(i), with $g_l=|\pr{\varphi_l}{G\varphi_j}|$, gives $|\pr{w^+}{G\varphi_j}|\le C\sqrt{t/M}$. By the same corollary $\sum_j|\pr{\varphi_j}{G^*u}|\le C\sqrt t$. Hence $|a_2|\le Ct$. Next,
+\[
+a_3=c\sum_{k,l\ge M}\pr{Gu^+}{\varphi_k}\,\pr{\varphi_k}{\eps\varphi_l}\,\pr{\varphi_l}{G^*u},
+\]
+with $|\pr{\varphi_k}{\eps\varphi_l}|\le 2M^{-1/2}$. Corollary~\ref{cor:spread}(i), used twice, gives $|a_3|\le Ct$.
+
+\emph{The case $t\ge N$.} We have $a_2=c\,\pr{P(Gw^+)}{G^*u}$, so Lemma~\ref{lem:proj}(i) gives $|a_2|\le C c\le C\sqrt N$. Also
+\[
+|a_3|\le\frac c2\,\|P^\perp Gu^+\|_1\,\|P^\perp G^*u\|_1\le C\,c\sqrt M\le CN,
+\]
+since $\|Gu^+\|_1=\|u^+\|_1$ and $\|PGu^+\|_1$ are at most $CM^{1/4}$ by Lemma~\ref{lem:chr}, and similarly for $u$.
+\end{proof}
+
+\begin{lemma}\label{lem:tail}
+If $t\ge3N$, then $|\tau J|\le CN$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:hp}Now $\tau\ge3\sqrt{2M}$. Put $h_j:=G^*\varphi_j$ and $p_j:=PG^*\varphi_j$, so that $\gamma_j=h_j-p_j$ and $\sum_{j<M}\|p_j\|^2=\tr(PQ)\le Ce^{-\tau^2/20}$ by Lemma~\ref{lem:sep} and reflection. By Lemma~\ref{lem:chr}, $\|p_j\|_1\le CM^{1/4}\|p_j\|$ and $\|h_j\|_1\le CM^{1/4}$. Using $\|\eps f\|_\infty\le\frac12\|f\|_1$ for the terms which contain $p_j$, we get
+\[
+\Bigl|J-\sum_{j<M}\ip{h_j}{i\eps h_j}\Bigr|\le CM^{1/2}\sum_{j<M}\bigl(\|p_j\|+\|p_j\|^2\bigr)\le CM^{3/2}e^{-\tau^2/40}.
+\]
+\leavevmode\phantomsection\label{nt:Jzero}By the Plancherel theorem the remaining sum is $J_0:=\pv\int K_M(q+\tau)\,dq/q$. The part $|q|\ge\tau/4$ is at most $4M/\tau$. The part $|q|<\tau/4$ is at most $(\tau/4)\cdot2\sup|K_M'|$, the supremum over $[3\tau/4,5\tau/4]$. Here $K_M'=-2c\,u^+u$, so $|K_M'|\le c\,K_{M+1}\le Cc\,e^{-\tau^2/6}$ by Lemma~\ref{lem:sep}. Hence $|J_0|\le CM/\tau$, and $|\tau J|\le CM+C\tau M^{3/2}e^{-\tau^2/40}\le CM$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for $\beta=1$ and even $N$]
+We may take $t\ge1$ and $N\ge18$. In~\eqref{eq:I} the term $-a_1^2$ is not positive, and $\Lambda_N\le\min(N,t)$ by Lemma~\ref{lem:Lambda}. By Proposition~\ref{prop:pv}, $|\tau J|\le C\tau\sqrt N\le Ct$. With Lemma~\ref{lem:SR} this gives $V^1_N(t)\le Ct$. If $t\ge3N$, then Lemmas~\ref{lem:tail} and~\ref{lem:SR} give $V^1_N(t)\le CN$. For $t\le3N$ one has $Ct\le 3C\min(t,N)$.
+\end{proof}
+
+\section{The orthogonal ensemble, odd size}\label{sec:odd}
+
+Now $N=M+1$ with $M\ge16$ even, and $t\ge1$. In this section $x_j$, $\tau$ and $G$ are those of~\eqref{eq:tau} for the matrix size $N$, that is with $N$ in the place of $M$ there, while $P=P_M$, $\Hc=\Hc_M$, $c$, $u$, $u^+$, $w$, $w^+$ are as in~\eqref{eq:cuw}. Let
+\begin{equation}\label{eq:odddata}
+\ell:=\int u^+,\qquad\varpi:=u^+/\ell,\qquad\mu:=P1=\sum_{j<M}\pr{\varphi_j}1\varphi_j .
+\end{equation}
+By Lemma~\ref{lem:point}, $|\ell|\ge c_0M^{-1/4}$.
+
+\subsection{Reduction of the determinant}
+For odd $N$, de Bruijn's formula~\cite[(4.3)--(4.5)]{deBruijn55} reads
+\begin{equation}\label{eq:debruijnodd}
+\Bigl(\E\prod_{j=1}^NW(x_j)\Bigr)^2=\frac{\det B(W)}{\det B(1)},\qquad B(W)=\begin{pmatrix}\bigl(\pr{W\varphi_j}{\eps(W\varphi_k)}\bigr)&\bigl(\pr W{\varphi_j}\bigr)\\-\bigl(\pr W{\varphi_k}\bigr)&0\end{pmatrix},
+\end{equation}
+\leavevmode\phantomsection\label{nt:Xj}where $j,k<N$. Replace $\varphi_j$, $j<M$, by $\tilde\chi_j:=\varphi_j-(\pr W{\varphi_j}/\pr W{u^+})\,u^+$. This does not change the determinant and removes the border entries of $\tilde\chi_j$. Expanding along the border row and column gives $\det B(W)=\pr W{u^+}^2\det\hat\Gamma(W)$, where
+\[
+\hat\Gamma(W)_{jk}:=\pr{X_j}{\eps X_k},\qquad X_j:=W\tilde\chi_j\qquad(j,k<M).
+\]
+Taking $W=e^{\xi G+\xi'G^*}$ as in Section~\ref{sec:even}, we get
+\begin{equation}\label{eq:Vodd}
+V^1_N(t)=\partial\partial'\Bigl(\log\pr W{u^+}+\tfrac12\log\det\hat\Gamma(W)\Bigr).
+\end{equation}
+\leavevmode\phantomsection\label{nt:Xiz}The first term equals
+\[
+\Xi_0:=1-\frac{\pr {u^+}G\pr {u^+}{G^*}}{\ell^2}=1-\vartheta^2,\qquad\vartheta:=\frac{\pr {u^+}G}{\ell},
+\]
+and $\vartheta=\varphi_M(\tau)/\varphi_M(0)$ is real. Hence $\Xi_0\le1$.
+
+\subsection{Derivatives}
+\leavevmode\phantomsection\label{nt:chi}At $\xi=\xi'=0$ we have $X_j=\chi_j:=\varphi_j-\mu_j\varpi$, where $\mu_j=\pr{\varphi_j}1$. Since $Pw^+=0$, the matrix $\hat\Gamma(1)$ is $\bigl(\pr{\varphi_j}{\eps\varphi_k}\bigr)$, with inverse $\Dm=(\pr{\varphi_j}{D_M\varphi_k})$. Note also $\pr\varpi{\eps\chi_k}=0$. For $f\in\{G,G^*\}$ let $f^\dagger$ be the other one, and put $r^f_j:=\pr f{\chi_j}$ and $\Theta h:=h-(\int h)\varpi$. Differentiating $\pr W{\varphi_j}/\pr W\varpi$ gives
+\[
+\partial X_j=G\chi_j-r^G_j\varpi,\qquad\partial\partial'X_j=\chi_j-r^G_j\,\Theta(G^*\varpi)-r^{G^*}_j\,\Theta(G\varpi),
+\]
+and $\partial'X_j=G^*\chi_j-r^{G^*}_j\varpi$. \leavevmode\phantomsection\label{nt:vz}Let
+\[
+A_f:=P\{f,\eps\}P,\qquad v_f:=P\{f,\eps\}\varpi,\qquad z_f:=\ell v_f=P\{f,\eps\}u^+,
+\]
+and identify $\mu$, $v_f$ and $r^f$ with their coefficient vectors in $\mathbb C^M$. Since $\{f,\eps\}$ is antisymmetric for $\pr\cdot\cdot$,
+\[
+\partial\hat \Gamma=\bigl(\pr{\chi_j}{\{G,\eps\}\chi_k}\bigr)=[A_G]+\mu v_G^T-v_G\mu^T ,
+\]
+and similarly for $\partial'$ with $G^*$. Next,
+\[
+\partial\partial'\hat \Gamma_{jk}=\pr{\partial\partial'X_j}{\eps X_k}+\pr{X_j}{\eps\,\partial\partial'X_k}+\pr{\partial X_j}{\eps\,\partial'X_k}+\pr{\partial'X_j}{\eps\,\partial X_k},
+\]
+and inserting the formulas above gives
+\[
+\partial\partial'\hat \Gamma=2\hat \Gamma(1)+[G\eps G^*+G^*\eps G]+(\mu\psi^T-\psi\mu^T)+\sum_{f\in\{G,G^*\}}\bigl(r^fv_{f^\dagger}^T-v_{f^\dagger}\,r^{fT}\bigr),
+\]
+\leavevmode\phantomsection\label{nt:psi}where $\psi_j:=\pr{\varphi_j}{(G\eps G^*+G^*\eps G)\varpi}$. Here $[O]:=\bigl(\pr{\varphi_j}{O\varphi_k}\bigr)_{j,k<M}$.
+
+\begin{lemma}\label{lem:ab}
+$D_M\mu=-c\,\ell\,u$ and $D_Mr^f=P(f')$.
+\end{lemma}
+
+\begin{proof}
+The first identity is Lemma~\ref{lem:inverse}(c) with $h=1$. As $r^f=Pf-\pr\varpi f\,\mu$, the same formula and the first identity give $D_Mr^f=Pf'-c\,u\,\pr{u^+}f+\pr\varpi f\,c\,\ell\, u=Pf'$.
+\end{proof}
+
+\subsection{The second identity}
+Let \leavevmode\phantomsection\label{nt:zeta}$\zeta:=\pr{u}{z_f}$. A short computation gives $\zeta=\int f\,(uw^+-u^+w)$. The function in parentheses is even, so $\zeta$ is real and is the same for $f=G$ and $f=G^*$. Let
+\begin{equation}\label{eq:Xi}
+\begin{aligned}
+\Xi_1&:=\frac2\ell\,\Rea\bigl(i\tau\,\pr{z_{G^*}}G\bigr)-2c\,\Rea\,\pr{\eps(Gu^+)}{G^*u},\\
+\Xi_2&:=c\,\Bigl(\pr{u}{A_{G^*}D_Mz_G}+\pr{u}{A_GD_Mz_{G^*}}\Bigr)-c^2\zeta^2 .
+\end{aligned}
+\end{equation}
+\leavevmode\phantomsection\label{nt:tM}Let $t_M:=\tau\sqrt{M/2}=t\sqrt{M/N}\le t$. Then $V^1_M(t_M)$ is the variance for size $M$ with the same function $G$.
+
+\begin{proposition}\label{prop:II}
+\begin{equation}\label{eq:II}
+V^1_N(t)=V^1_M(t_M)+\Xi_0+\Xi_1+\Xi_2 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By~\eqref{eq:Vodd}, $V^1_N(t)=\Xi_0+\frac12\tr(\Dm\,\partial\partial'\hat \Gamma)-\frac12\tr(\Dm\,\partial\hat \Gamma\,\Dm\,\partial'\hat \Gamma)$. The terms which contain neither $\mu$, $v$ nor $r$ are
+\[
+M+\tfrac12\tr\bigl(\Dm[G\eps G^*+G^*\eps G]\bigr)-\tfrac12\tr\bigl(\Dm[A_G]\,\Dm[A_{G^*}]\bigr),
+\]
+\leavevmode\phantomsection\label{nt:aa}which is $V^1_M(t_M)$ by~\eqref{eq:step1} for size $M$. For vectors $\mathbf a,\mathbf a'$ one has $\tr(\Dm(\mathbf a\mathbf a'^T-\mathbf a'\mathbf a^T))=2\mathbf a'^T\Dm\mathbf a$. So the other terms in $\frac12\tr(\Dm\,\partial\partial'\hat \Gamma)$ are
+\[
+\psi^T\Dm\mu+v_{G^*}^T\Dm r^G+v_G^T\Dm r^{G^*} .
+\]
+By Lemma~\ref{lem:ab}, $\psi^T\Dm\mu=-c\,\ell\,\psi_{M-1}=-c\,\pr{u}{(G\eps G^*+G^*\eps G)u^+}=-2c\,\Rea\,\pr{\eps(Gu^+)}{G^*u}$, and $v_{G^*}^T\Dm r^G=\pr{v_{G^*}}{G'}=\ell^{-1}\pr{z_{G^*}}{G'}$. Since $G'=i\tau G$, the sum of these terms is $\Xi_1$.
+
+It remains to treat the terms of $-\frac12\tr(\Dm\,\partial\hat \Gamma\,\Dm\,\partial'\hat \Gamma)$ which involve \leavevmode\phantomsection\label{nt:Sf}$S_f:=\mu v_f^T-v_f\mu^T$. Using $\Dm^T=-\Dm$, $[A_f]^T=-[A_f]$ and Lemma~\ref{lem:ab},
+\[
+-\tfrac12\tr\bigl(\Dm[A_G]\Dm S_{G^*}\bigr)=c\,\pr{u}{A_GD_Mz_{G^*}},\qquad
+-\tfrac12\tr\bigl(\Dm S_G\Dm[A_{G^*}]\bigr)=c\,\pr{u}{A_{G^*}D_Mz_G}.
+\]
+Finally, $\mu^T\Dm\mu=0$, so $\tr(\Dm S_G\Dm S_{G^*})=2\,\bigl((\Dm\mu)^Tv_G\bigr)\bigl((\Dm\mu)^Tv_{G^*}\bigr)=2c^2\zeta^2$. Adding these three contributions gives $\Xi_2$.
+\end{proof}
+
+\subsection{End of the proof}
+By Section~\ref{sec:even}, or by~\eqref{eq:poinc} if $t_M<1$,
+\begin{equation}\label{eq:VM}
+V^1_M(t_M)\le C\min(t,M).
+\end{equation}
+We know that $\Xi_0\le1$. By Lemma~\ref{lem:chr},
+\begin{equation}\label{eq:PG}
+\|PG\|^2=\sum_{k<M}|\pr{\varphi_k}G|^2=2\pi K_M(\tau)\le C\sqrt M .
+\end{equation}
+
+\subsubsection{The case \texorpdfstring{$t\le N/4$}{t at most N/4}}\label{sec:oddsmall}
+We show that $|\Xi_1|\le Ct$ and $\Xi_2\le Ct$. Here $|\tau|\le\sqrt M/2$, so Lemma~\ref{lem:proj}(i),(ii) gives $\|z_G\|,\|z_{G^*}\|\le C$.
+
+\emph{The term $\Xi_1$.} First, $\pr{z_{G^*}}G=\pr{z_{G^*}}{PG}$, so $|2\tau\pr{z_{G^*}}G/\ell|\le C\tau M^{1/4}M^{1/4}\le Ct$. Secondly, expanding in Hermite functions and using~\eqref{eq:epsbound} and Corollary~\ref{cor:spread}(ii) (with $N$ in place of $M$),
+\[
+|\pr{\eps(Gu^+)}{G^*u}|\le2\Bigl(\sum_k\frac{|\pr{\varphi_k}{G^*u}|}{(k+1)^{1/4}}\Bigr)\Bigl(\sum_l\frac{|\pr{\varphi_l}{Gu^+}|}{(l+1)^{1/4}}\Bigr)\le\frac{Ct}{\sqrt N}.
+\]
+Since $c\le\sqrt N$, this gives $|\Xi_1|\le Ct$.
+
+\emph{The term $\Xi_2$.} \leavevmode\phantomsection\label{nt:z}Write $z:=z_G$ and $b:=A_Gu=P(Gw)+P\eps(Gu)$. Note that $\overline{z_G}=z_{G^*}$. By antisymmetry of $A_{G^*}$ and $D_M$, $\pr{u}{A_{G^*}D_Mz}=\pr{D_M\bar b}z$, and the two terms in the bracket in~\eqref{eq:Xi} are complex conjugates. So $\Xi_2=2c\,\Rea\,\ip z{D_Mb}-c^2\zeta^2$. By Lemma~\ref{lem:inverse}(c),(d),
+\[
+D_Mb=2P(Gu)+i\tau\,P(Gw)+c\,\zeta\,u.
+\]
+Since $\ip z{u}=\zeta$, it follows that
+\begin{equation}\label{eq:C2small}
+\Xi_2=2c\,\Rea\bigl(2\ip z{P(Gu)}+\ip z{i\tau P(Gw)}\bigr)+c^2\zeta^2 .
+\end{equation}
+\leavevmode\phantomsection\label{nt:zj}For $j<M$ the component $z_j:=\pr{\varphi_j}z$ equals $\pr{G\varphi_j}{w^+}-\pr{\eps\varphi_j}{Gu^+}$. In the Hermite expansion of the first summand only the terms $\pr{G\varphi_j}{\varphi_l}\pr{\varphi_l}{w^+}$ with $l>M$ are nonzero, so Lemma~\ref{lem:eps} and Corollary~\ref{cor:spread}(i) bound it by $C\sqrt{t/M}$. By Lemma~\ref{lem:eps} and Corollary~\ref{cor:spread}(ii), the second is at most $C(j+1)^{-1/4}\sqrt t\,N^{-1/4}$. Hence
+\begin{equation}\label{eq:zj}
+|z_j|\le C\sqrt t\,N^{-1/4}(j+1)^{-1/4}\qquad(j<M).
+\end{equation}
+\leavevmode\phantomsection\label{nt:bigO}Since $\zeta=z_{M-1}$, we get $\zeta=O(\sqrt{t/N})$ and $c^2\zeta^2\le Ct$. Next, \eqref{eq:zj} and Corollary~\ref{cor:spread}(ii) give $|\ip z{P(Gu)}|\le\sum_j|z_j|\,|\pr{\varphi_j}{Gu}|\le Ct/\sqrt N$. Finally $c\,\tau\,|\ip z{P(Gw)}|\le c\,\tau\,\|w\|\,\|z\|\le Ct$, by Lemma~\ref{lem:eps}. Therefore $\Xi_2\le Ct$.
+
+\subsubsection{The case \texorpdfstring{$t\ge N/4$}{t at least N/4}}
+We show that $|\Xi_1|\le C(N+t)$ and $\Xi_2\le CN$, and that $|\Xi_1|\le CN$ if $t\ge3N$.
+
+\emph{The term $\Xi_1$.} We have
+\[
+\pr{z_{G^*}}G=\pr{P(G^*w^+)}{PG}+\pr{\eps(G^*u^+)}{PG}.
+\]
+The first summand is at most $C\|PG\|$ by Lemma~\ref{lem:proj}(i). Here $\tau\|PG\|/|\ell|\le C\tau\sqrt M\le Ct$ by~\eqref{eq:PG}; and if $t\ge3N$, then $\tau\ge3\sqrt{2M}$, so $\|PG\|^2\le Ce^{-\tau^2/3}$ by~\eqref{eq:PG} and Lemma~\ref{lem:sep}, and $\tau\|PG\|/|\ell|\le C$. For the second summand, Lemma~\ref{lem:inverse}(c) gives $D_MPG=i\tau PG-c\,\pr{u^+}G\,u$. Applying $\eps$ and Lemma~\ref{lem:inverse}(f),
+\[
+i\tau\,\eps PG=PG+c\,\pr{u}G\,w^++c\,\pr{u^+}G\,w.
+\]
+We pair this with $G^*u^+$. Here $|\pr{G^*u^+}{PG}|\le\|PG\|\le CM^{1/4}$, the numbers $\pr uG$ and $\pr{u^+}G$ are bounded by~\eqref{eq:L3}, $|\pr{G^*u^+}{w^+}|=|\pr{u^+}{G^*w^+}|\le C$ by Lemma~\ref{lem:proj}(i) with $m=M+1$, and $|\pr{G^*u^+}{w}|\le2$. Hence $|\tau\pr{\eps(G^*u^+)}{PG}|\le C\sqrt M$, and after division by $|\ell|$ this is at most $CM^{3/4}$. The other part of $\Xi_1$ satisfies
+\[
+c\,|\pr{\eps(Gu^+)}{G^*u}|\le\frac c2\,\|u^+\|_1\,\|u\|_1\le CM .
+\]
+
+\emph{The term $\Xi_2$.} \leavevmode\phantomsection\label{nt:d}Let $z$ and $b$ be as above and $d:=D_Mz$. Since $\zeta$ is real and $A_f$ is antisymmetric, \eqref{eq:Xi} gives $\Xi_2\le2c\,|\pr{\bar b}d|$. By Lemma~\ref{lem:inverse}(d),
+\[
+d=D_MP(Gw^+)+P(Gu^+)+c\,\pr{w^+}{Gu^+}\,u.
+\]
+Here $\|D_M\|\le\sqrt{2M}$, and $\|P(Gw^+)\|$ and $|\pr{w^+}{Gu^+}|$ are bounded by Lemma~\ref{lem:proj}(i). So $\|d\|\le C\sqrt M$. Next, $\bar b=P\bigl(G^*w+\eps(G^*u)\bigr)$, and since $d\in\Hc$,
+\[
+\pr{\bar b}d=\pr{G^*w}d+\pr{\eps(G^*u)}d=\pr{G^*w}d-\pr{G^*u}{\eps d},
+\]
+where $\eps d=z+c\,\zeta\,w^+$ by Lemma~\ref{lem:inverse}(f). Hence
+\[
+\pr{\bar b}d=\pr{G^*w}d-\pr{G^*u}z-c\,\zeta\,\pr{G^*u}{w^+}.
+\]
+First, $|\pr{G^*w}d|\le2\|d\|\le C\sqrt M$. Secondly, $z=P(Gw^+)+P\eps(Gu^+)$, so by Lemmas~\ref{lem:proj}(i) and~\ref{lem:chr}
+\[
+|\pr{G^*u}z|\le C+\|P(G^*u)\|_1\,\|\eps(Gu^+)\|_\infty\le C\sqrt M.
+\]
+Thirdly, $\zeta=\pr{u}{Gw^+}-\pr{w}{Gu^+}$ is bounded by Lemma~\ref{lem:proj}(i) and $\|w\|\le2$, and $\pr{G^*u}{w^+}=\pr{u}{G^*w^+}$ is bounded by Lemma~\ref{lem:proj}(i). Altogether $|\pr{\bar b}d|\le C\sqrt M$, so $\Xi_2\le CM$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for $\beta=1$ and odd $N$]
+Use Proposition~\ref{prop:II} and~\eqref{eq:VM}. For $t\le N/4$ the estimates of Section~\ref{sec:oddsmall} give $V^1_N(t)\le Ct$. For $t\ge N/4$ they give $V^1_N(t)\le C(N+t)\le Ct$. For $t\ge3N$ they give $V^1_N(t)\le CN$. Hence $V^1_N(t)\le C\min(t,N)$.
+\end{proof}
+
+\section{The symplectic ensemble}\label{sec:gse}
+
+In this section $M=2N\ge34$, the quantities $x_j$, $\tau$, $G$ are those of~\eqref{eq:tau}, and $P$, $c=\sqrt N$, $u$, $u^+$, $w$, $w^+$ are as in~\eqref{eq:cuw}.
+
+\subsection{The determinant and the identity}
+The factor $\prod|x_j-x_k|^4$ is a determinant of size $2N$ with the columns $(x_i^k)_k$ and $(kx_i^{k-1})_k$. Hence de Bruijn's formula~\cite[(7.1)--(7.3)]{deBruijn55} (see also~\cite[Lemma~4]{BorodinKanzieper07}) gives, for bounded smooth $W$ near $1$,
+\begin{equation}\label{eq:debruijn4}
+\Bigl(\E\prod_{j=1}^NW(x_j)\Bigr)^2=\frac{\det\Gamma_4(W)}{\det\Gamma_4(1)},\qquad\Gamma_4(W)_{jk}:=\int W\,(\varphi_j\varphi_k'-\varphi_j'\varphi_k),\quad j,k<M.
+\end{equation}
+\leavevmode\phantomsection\label{nt:Afour}Integrating by parts, $\Gamma_4(W)$ is the matrix of $P(WD+DW)P$; in particular $\Gamma_4(1)$ is the matrix of $2D_M$, whose inverse is that of $\Ec/2$ by Lemma~\ref{lem:inverse}(b). With $W=e^{\xi G+\xi'G^*}$ and $A^{(4)}_f:=P(fD+Df)P$, differentiation of $\frac12\log\det\Gamma_4(W)$ gives
+\begin{equation}\label{eq:V4}
+V^4_N(t)=N-\tfrac18\tr\bigl(\Ec A^{(4)}_G\,\Ec A^{(4)}_{G^*}\bigr).
+\end{equation}
+\leavevmode\phantomsection\label{nt:gsedata}Let
+\[
+\hat G:=PGP,\quad\hat G^*:=PG^*P,\quad g:=PGu^+,\quad\bar g=PG^*u^+,\quad T_1:=\tr(\Ec\hat G\hat G^*),\quad T_2:=\tr(\Ec\hat G\Ec\hat G^*).
+\]
+
+\begin{proposition}\label{prop:IV}
+One has $T_1=i\J_4$, and
+\begin{equation}\label{eq:IV}
+V^4_N(t)=\tfrac12\Lambda_{2N}-\tfrac\tau4\,\J_4-\Bc,
+\end{equation}
+where
+\begin{equation}\label{eq:B}
+\Bc:=\frac c4\Bigl(2\pr{\bar g}{\hat Gw}+\pr g{\hat G^*w}-\pr{\Ec g}{\hat G^*u}\Bigr)+\frac{c^2}4\,|\pr gw|^2 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{The number $T_1$.} Since $\tr\Ec=0$ and $PGPG^*P=P-PGP^\perp G^*P$, we have $T_1=-\tr(\eps PGP^\perp G^*P)$. Under $\Fo$ the operator $\eps$ becomes multiplication by $\pv 1/(iq)$ and $PGP^\perp G^*P$ becomes $P(1-Q)P$. Hence $T_1=i\J_4$.
+
+\emph{Step 1.} By~\eqref{eq:DP} and $[D,G]=i\tau G$,
+\[
+A^{(4)}_G=\hat GD_M+D_M\hat G+c\,(u\otimes g-g\otimes u),\qquad
+D_M\hat G=\hat GD_M+i\tau\hat G-c\,(g\otimes u+u\otimes g).
+\]
+Since $\Ec u=w$, these give
+\begin{equation}\label{eq:EA}
+\Ec A^{(4)}_G=2\hat G-i\tau\,\Ec\hat G+2c\,w\otimes g,\qquad\Ec A^{(4)}_{G^*}=2\hat G^*+i\tau\,\Ec\hat G^*+2c\,w\otimes\bar g.
+\end{equation}
+
+\emph{Step 2.} For the bilinear pairing $\hat G$ is symmetric, while $\Ec$ and $A^{(4)}_f$ are antisymmetric. Hence $\tr(\Ec\hat G^*\hat G)=-T_1$ and $\tr(\hat G\,\Ec A^{(4)}_{G^*}\Ec)=0$. Multiplying the second formula in~\eqref{eq:EA} on the left by $\Ec\hat G$ and taking the trace therefore gives
+\begin{equation}\label{eq:T2}
+\tau^2T_2=2i\tau T_1+2i\tau c\,\pr{\bar g}{\Ec\hat Gw}.
+\end{equation}
+
+\emph{Step 3.} Insert~\eqref{eq:EA} into~\eqref{eq:V4}, expand, and use $\tr(\hat G\hat G^*)=M-\Lambda_M$ and~\eqref{eq:T2}. The result is
+\[
+\tr\bigl(\Ec A^{(4)}_G\Ec A^{(4)}_{G^*}\bigr)=4(M-\Lambda_M)-2i\tau T_1+4c\bigl(\pr{\bar g}{\hat Gw}+\pr g{\hat G^*w}\bigr)+2i\tau c\,\pr g{\Ec\hat G^*w}+4c^2|\pr gw|^2 .
+\]
+
+\emph{Step 4.} It remains to remove $i\tau\Ec\hat G^*w$. Applying the second formula in~\eqref{eq:EA} to $w$,
+\[
+i\tau\pr g{\Ec\hat G^*w}=\pr g{\Ec A^{(4)}_{G^*}w}-2\pr g{\hat G^*w}-2c\,\pr gw\,\pr{\bar g}w .
+\]
+Here $\pr g{\Ec A^{(4)}_{G^*}w}=-\pr{\Ec g}{A^{(4)}_{G^*}\Ec u}$. From the first formula of Step~1, with $G^*$, one computes $A^{(4)}_{G^*}w=\hat G^*u+D_M\hat G^*w+c\,u\,\pr{\bar g}w$, using $\pr wu=0$. Since $\pr{\Ec g}{D_Mv}=-\pr gv$ for $v\in\Hc_M$ and $\pr{\Ec g}u=-\pr gw$,
+\[
+i\tau\pr g{\Ec\hat G^*w}=-\pr{\Ec g}{\hat G^*u}-\pr g{\hat G^*w}-c\,\pr gw\,\pr{\bar g}w .
+\]
+Substitute this into Step~3 and then into~\eqref{eq:V4}; since $N=M/2$, the result is~\eqref{eq:IV}.
+\end{proof}
+
+\subsection{The bound}
+\begin{proof}[Proof of Theorem~\ref{thm:main} for $\beta=4$]
+We may take $t\ge1$ and $N\ge17$. In~\eqref{eq:IV}, $\frac12\Lambda_{2N}\le\min(N,t/2)$ by Lemma~\ref{lem:Lambda}, and $|\tau\J_4|\le C\tau\sqrt M\le Ct$ by Proposition~\ref{prop:pv}. The last term of~\eqref{eq:B} is nonnegative. So it suffices to bound the three other terms of $\Bc$.
+
+\emph{The case $t\ge N$.} Since $w\in\Hc_M$, $\pr{\bar g}{\hat Gw}=\pr{\bar g}{P(Gw)}$, which is bounded by Lemma~\ref{lem:proj}(i), and similarly $\pr g{\hat G^*w}$. By Lemma~\ref{lem:inverse}(e) applied to $P^\perp Gu^+$,
+\[
+\Ec g=P\eps(Gu^+)-c\,\pr{w^+}{Gu^+}\,w,
+\]
+so that
+\begin{equation}\label{eq:third}
+\pr{\Ec g}{\hat G^*u}=\pr{P\eps(Gu^+)}{PG^*u}-c\,\pr{w^+}{Gu^+}\,\pr{w}{G^*u}.
+\end{equation}
+By Lemma~\ref{lem:proj}(iii) the first term is at most $CN^{1/6}$. In the second, both pairings are bounded by Lemma~\ref{lem:proj}(i). Hence $c\,(|\pr{\bar g}{\hat Gw}|+|\pr g{\hat G^*w}|+|\pr{\Ec g}{\hat G^*u}|)\le C\bigl(\sqrt N+N^{2/3}+N\bigr)\le Ct$.
+
+\emph{The case $t\le N$.} First,
+\[
+\pr{\bar g}{\hat Gw}=\sum_{l<M}\pr{\varphi_l}{G^*u^+}\,\pr{\varphi_l}{Gw}.
+\]
+For $l\ge N$ we have $\pr{\varphi_l}{Gw}=\sum_k\pr{G\varphi_l}{\varphi_k}\pr{\varphi_k}{\eps u}$, so~\eqref{eq:epsbound} and Corollary~\ref{cor:spread}(ii) give $|\pr{\varphi_l}{Gw}|\le C\sqrt{t/N}$, while $\sum_l|\pr{\varphi_l}{G^*u^+}|\le C\sqrt t$ by Corollary~\ref{cor:spread}(i). For $l<N$ we use the Cauchy--Schwarz inequality, Corollary~\ref{cor:spread}(iii) and Lemma~\ref{lem:proj}(i): this part is at most $(Ct/N)\,\|P(Gw)\|\le Ct/N$. Hence $|\pr{\bar g}{\hat Gw}|\le Ct/\sqrt N$, and the same holds for $\pr g{\hat G^*w}$. Secondly,
+\[
+\pr{\Ec g}{\hat G^*u}=\sum_{l,k<M}\pr{\varphi_l}{Gu^+}\,\pr{\eps\varphi_l}{\varphi_k}\,\pr{\varphi_k}{G^*u},
+\]
+so~\eqref{eq:epsbound} and Corollary~\ref{cor:spread}(ii) give $|\pr{\Ec g}{\hat G^*u}|\le Ct/\sqrt N$. Multiplying by $c=\sqrt N$, all three terms are at most $Ct$.
+
+This proves $V^4_N(t)\le Ct$. For $t\le6N$ it follows that $V^4_N(t)\le C\min(t,N)$. For $t\ge6N$ we have $\tau\ge3\sqrt{2M}$. Lemma~\ref{lem:eps} gives $\|\Ec\|_\HS\le4\sqrt M$, and $\|\hat G\hat G^*\|_\HS\le\|\hat G\|_\HS=\tr(PQ)^{1/2}$. Hence, by Lemma~\ref{lem:sep},
+\begin{equation}\label{eq:tail4}
+|\tau\J_4|=|\tau T_1|\le4\tau\sqrt M\,\tr(PQ)^{1/2}\le C .
+\end{equation}
+The first three terms of $\Bc$ are at most $CN$ by the case $t\ge N$, so $V^4_N(t)\le CN$.
+\end{proof}
+
+\section{Times of order $N$}\label{sec:limit}
+
+\subsection{The boundary term is of lower order}
+\begin{proposition}\label{prop:Bsmall}
+For $N\ge17$ and all $t\in\R$, $|\Bc|\le CN^{2/3}$. Consequently, uniformly in $t$,
+\begin{equation}\label{eq:asym}
+V^4_N(t)=\tfrac12\Lambda_{2N}-\tfrac\tau4\,\J_4+O(N^{2/3}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The estimates of $\pr{\bar g}{\hat Gw}$, $\pr g{\hat G^*w}$ and of the first term of~\eqref{eq:third} in the case $t\ge N$ use Lemma~\ref{lem:proj}(i),(iii), which holds for every $\tau$. After multiplication by $c=\sqrt N$ they are $O(N^{2/3})$. The second term of~\eqref{eq:third} and $\pr gw$ involve only the pairings
+\[
+\pr{w^+}{Gu^+},\qquad\pr{w}{G^*u},\qquad\pr gw=\pr{Gu^+}{w},
+\]
+which are $O(N^{-1/6})$ by Lemma~\ref{lem:diag}. So $c^2|\pr{w^+}{Gu^+}\pr w{G^*u}|$ and $c^2|\pr gw|^2$ are $O(N^{2/3})$ as well.
+\end{proof}
+
+\subsection{The bulk of the two projections}
+Let \leavevmode\phantomsection\label{nt:R}$R(y):=\sqrt{(2-y^2)_+}$ and $\rho_M(y):=K_M(\sqrt My)/\sqrt M$.
+
+\begin{lemma}\label{lem:bulk}
+As $M\to\infty$:
+\begin{enumerate}
+\item[\textup{(a)}] $\rho_M\to R/\pi$ in $L^1(\R)$, and locally uniformly for $|y|\ne\sqrt2$;
+\item[\textup{(b)}] \leavevmode\phantomsection\label{nt:alpha}for $q=\sqrt My$ with $|y|<\sqrt2$,
+\[
+\frac1{\sqrt M}K_M\Bigl(q+\frac{\alpha}{\sqrt M},q+\frac{\alpha'}{\sqrt M}\Bigr)\to\frac{\sin\bigl(R(y)(\alpha-\alpha')\bigr)}{\pi(\alpha-\alpha')},
+\]
+locally uniformly in $y,\alpha,\alpha'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(b) is the Plancherel--Rotach bulk asymptotics~\cite[Proposition~2.11]{KonigW05}, with the normalisation by the diagonal given by (a).
+
+(a) Note that $\int\rho_M=1=\int R/\pi$. By Wigner's semicircle law~\cite{KonigW05,LytovaPastur09} the measures $\rho_M(y)\,dy$ converge weakly to $R(y)\,dy/\pi$. By~\eqref{eq:DP}, $\rho_M'(y)=-2c\,u^+(\sqrt My)\,u(\sqrt My)$, which is bounded on compact subsets of $(-\sqrt2,\sqrt2)$, uniformly for large $M$, by Lemma~\ref{lem:point}. Hence the convergence is locally uniform there, and then in $L^1$, since no mass is left for the outside. Finally, $u$ and $u^+$ are positive beyond their largest zeros, which are smaller than $\sqrt{2M+1}$, so $K_M$ decreases on $(\sqrt{2M+1},\infty)$. \leavevmode\phantomsection\label{nt:yz}Thus for $y>\sqrt2$, $y_0:=(y+\sqrt2)/2$ and large $M$,
+\[
+\rho_M(y)\le\frac1{y-y_0}\int_{y_0}^y\rho_M\to0,
+\]
+locally uniformly in $y$; and $\rho_M$ is even.
+\end{proof}
+
+\begin{proposition}\label{prop:limit}
+\leavevmode\phantomsection\label{nt:sig}Let $\tau_M=\sigma_M\sqrt M$ with $\sigma_M\to\sigma\ge0$, and put $\nu_\sigma(y):=(R(y)-R(y-\sigma))_+/\pi$. Then
+\[
+\frac{\Lambda_M(\tau_M)}{M}\to\int_\R\nu_\sigma,\qquad\frac{\J_4}{\sqrt M}\to\pv\int_\R\frac{\nu_\sigma(y)}{y}dy .
+\]
+\end{proposition}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:nuM}Let $\nu_M(y):=m_4(\sqrt My)/\sqrt M$. Then $\Lambda_M/M=\int\nu_M$, $\J_4/\sqrt M=\pv\int\nu_M(y)\,dy/y$, and $0\le\nu_M\le\rho_M$.
+
+\leavevmode\phantomsection\label{nt:kM}\emph{Pointwise limit.} We show that $\nu_M\to\nu_\sigma$ almost everywhere. For $|y|>\sqrt2$ this follows from Lemma~\ref{lem:bulk}(a). Let $|y|<\sqrt2$, $|y-\sigma|\ne\sqrt2$, $q=\sqrt My$, and $k_M(\alpha):=K_M(q+\alpha/\sqrt M,q)/\sqrt M$. Then $m_4(q)=K_M(q)-\|QK_M(q,\cdot)\|^2$, that is,
+\[
+\nu_M(y)=\rho_M(y)-\|Q_Mk_M\|^2,
+\]
+\leavevmode\phantomsection\label{nt:QM}where $Q_M$ is $Q$ in the variable $\alpha$. By Lemma~\ref{lem:bulk}(b), $k_M\to k$ locally uniformly, where $k(\alpha)=\sin(R(y)\alpha)/(\pi\alpha)$, and $\|k_M\|^2=\rho_M(y)\to R(y)/\pi=\|k\|^2$; hence $k_M\to k$ in $L^2$. The kernel of $Q_M$ at $(\alpha,\alpha')$ is the rescaled kernel of $P$ at the point $y-\sigma_M$. If $|y-\sigma|<\sqrt2$, Lemma~\ref{lem:bulk}(b) shows that the quadratic forms of $Q_M$ on continuous functions of compact support converge to those of the projection $Q_\infty$ with kernel $\sin(R(y-\sigma)(\alpha-\alpha'))/(\pi(\alpha-\alpha'))$. If $|y-\sigma|>\sqrt2$, they converge to zero by Lemma~\ref{lem:bulk}(a), and we put $Q_\infty:=0$. Orthogonal projections which converge weakly to an orthogonal projection converge strongly. Hence $\|Q_Mk_M\|^2\to\|Q_\infty k\|^2=\min(R(y),R(y-\sigma))/\pi$.
+
+\emph{Passage to the integrals.} Since $\rho_M$ converges in $L^1$ by Lemma~\ref{lem:bulk}(a) and $0\le\nu_M\le\rho_M$, the dominated convergence theorem gives $\nu_M\to\nu_\sigma$ in $L^1$. This proves the first limit. By Proposition~\ref{prop:pv}, $\|\nu_M'\|_{3/2}=M^{-1/3}\|m_4'\|_{3/2}\le C$, so by~\eqref{eq:near}, applied after rescaling, $|\pv\int_{-\delta}^\delta\nu_M(y)\,dy/y|\le C\delta^{1/3}$ uniformly in $M$. The integrals over $|y|\ge\delta$ converge by $L^1$ convergence. Hence $\pv\int\nu_\sigma/y:=\lim_{\delta\to0}\int_{|y|>\delta}\nu_\sigma/y$ exists and is the limit.
+\end{proof}
+
+\subsection{The limit function}
+\begin{lemma}\label{lem:Phi}
+The integral~\eqref{eq:Phi} converges for $\beta\in\{1,2,4\}$ and every $s\in\R$, and $\Phi_\beta$ is continuous on $\R$.
+\end{lemma}
+
+\begin{proof}
+With $E=2\cos\theta$,
+\[
+\Phi_\beta(s)=\frac2\pi\int_0^\pi\sin^2\theta\;\kappa_\beta\Bigl(\frac{|s|}{2\sin\theta}\Bigr)d\theta .
+\]
+\leavevmode\phantomsection\label{nt:sn}For $\beta=1,2$ the function $\kappa_\beta$ is bounded and continuous, and dominated convergence applies. Let $\beta=4$, and let $s_n\to s$. For all $r\ne1$ we have $|\kappa_4(r)|\le C\bigl(1+1_{r<2}\,|\log|1-r||\bigr)$, and for $r=|s_n|/(2\sin\theta)$ we have $\log|1-r|=\log\bigl|\sin\theta-|s_n|/2\bigr|-\log\sin\theta$. Now $\sup_{0\le a\le A}\int_0^\pi|\log|\sin\theta-a||^2\,d\theta<\infty$ for every $A$: substituting $v=\sin\theta$ gives $2\int_0^1|\log|v-a||^2(1-v^2)^{-1/2}dv$, and H\"older's inequality applies with the exponents $3$ and $3/2$. Also $\int_0^\pi|\log\sin\theta|^2d\theta<\infty$. Hence the integrands for $s_n$ are uniformly integrable. They converge for almost every $\theta$, and Vitali's theorem gives $\Phi_4(s_n)\to\Phi_4(s)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:limit}}
+\leavevmode\phantomsection\label{nt:sN}Since $V^\beta_N$ is even, let $s_N\to s\ge0$ and $t=s_NN$. It suffices to show $V^\beta_N(t)/N\to\Phi_\beta(s)$, as $\Phi_\beta$ is continuous. We use the representation
+\begin{equation}\label{eq:nurep}
+\nu_\sigma(y)=\frac1{2\pi}\int_\R1_{\Omega_\sigma}(x,y)\,dx,\qquad\Omega_\sigma:=\{x^2+y^2<2,\ x^2+(y-\sigma)^2\ge2\}.
+\end{equation}
+For fixed $x$ with $p=R(x)>0$ the set of $y$ with $(x,y)\in\Omega_\sigma$ is the interval from $-p$ to $\sigma-p$ if $\sigma<2p$, and the interval $(-p,p)$ if $\sigma\ge2p$. Consequently
+\begin{equation}\label{eq:massnu}
+\int\nu_\sigma=\frac1{2\pi}\int_{-\sqrt2}^{\sqrt2}\min(\sigma,2R(x))\,dx .
+\end{equation}
+
+\emph{The unitary case.} Here $V^2_N(t)=\Lambda_N$ and $\tau=s_N\sqrt{2N}$, so $\sigma=\sqrt2\,s$ in Proposition~\ref{prop:limit}. With $E=\sqrt2\,x$, \eqref{eq:massnu} becomes $\int\rho(E)\min(s/\sqrt{4-E^2},1)\,dE=\Phi_2(s)$. Differentiating under the integral sign gives $\Phi_2'(s)=\sqrt{4-s^2}/\pi$ on $(0,2)$, which yields~\eqref{eq:Phi2}.
+
+\emph{The symplectic case.} Here $M=2N$ and $\tau=s_N\sqrt N$, so $\sigma=s/\sqrt2$. By~\eqref{eq:asym} and Proposition~\ref{prop:limit},
+\[
+\frac{V^4_N(t)}N\to\int\nu_\sigma-\frac{s}{2\sqrt2}\,\pv\int\frac{\nu_\sigma(y)}y\,dy .
+\]
+If $s=0$ then $\sigma=0$ and both sides vanish. Let $s>0$. In the principal value the integral over $x$ and the limit $\delta\to0$ may be exchanged: for $\sigma<2p$ one finds $\int_{(-p,\sigma-p)\setminus(-\delta,\delta)}dy/y$ equal to $0$ or to $\log(|r|/p)$ with $\max(|\sigma-p|,\min(\delta,p))\le|r|\le p$, so it is bounded by $|\log|1-\sigma/p||$, which is integrable in $x$; for $\sigma\ge2p$ it vanishes by symmetry. By dominated convergence,
+\[
+\pv\int\frac{\nu_\sigma(y)}y\,dy=\frac1{2\pi}\int_{\{\sigma<2R(x)\}}\log\Bigl|1-\frac{\sigma}{R(x)}\Bigr|\,dx .
+\]
+\leavevmode\phantomsection\label{nt:qth}Put $x=\sqrt2\cos\theta$, so that $p=\sqrt2\sin\theta$ and $\sigma/p=s/(2\sin\theta)=:q_\theta$. Then the limit equals
+\[
+\frac1\pi\int_0^\pi\sin^2\theta\,\Bigl(\min(q_\theta,2)-\frac{q_\theta}2\,1_{q_\theta<2}\log|1-q_\theta|\Bigr)d\theta=\frac2\pi\int_0^\pi\sin^2\theta\;\kappa_4(q_\theta)\,d\theta .
+\]
+With $E=2\cos\theta$ this is $\Phi_4(s)$.\qed
+
+\subsection{Proof of Theorem~\ref{thm:lower}}
+Continuity is Lemma~\ref{lem:Phi}, and positivity holds since $\kappa_4(r)>0$ for $r>0$. For $1<r<2$,
+\[
+\kappa_4'(r)=\frac14\Bigl(1-\log(r-1)-\frac1{r-1}\Bigr)\le0,
+\]
+with equality only at $r=2$, because $\log z\le z-1$ for $z=1/(r-1)$. Since $\kappa_4(2)=1$, the function $\kappa_4$ is at least $1$ on $(1,\infty)$, strictly decreasing on $(1,2)$ and equal to $1$ on $[2,\infty)$. For $2\le s\le4$ the argument $r=s/\sqrt{4-E^2}$ in~\eqref{eq:Phi} is at least $1$ for every $E$, and for $s<4$ it lies in $(1,2)$ on a set of positive measure; moreover it increases with $s$. Hence $\Phi_4$ is strictly decreasing on $[2,4]$; for $s\ge4$ one has $r\ge2$ and $\Phi_4(s)=1$.
+
+For the bounds on $V^\beta_N$ the upper one is Theorem~\ref{thm:main}. For the lower one first let $t\ge6N$. Then $V^2_N=N-\tr(PQ)$ (with $M=N$) and, by~\eqref{eq:asym} and~\eqref{eq:tail4}, $V^4_N=\frac12\Lambda_{2N}+O(N^{2/3})=N-\frac12\tr(PQ)+O(N^{2/3})$ (with $M=2N$). So Lemma~\ref{lem:sep} gives
+\begin{equation}\label{eq:plateau}
+V^\beta_N(t)=N+O(N^{2/3})\qquad(t\ge6N,\ \beta\in\{2,4\}).
+\end{equation}
+For $aN\le t\le6N$ (nothing to do if $a\ge6$) we use Theorem~\ref{thm:limit} and the fact that $\Phi_\beta$ is continuous and positive on $[a,6]$. Together these give the lower bound for all $N\ge N_a$, \leavevmode\phantomsection\label{nt:Na}where $N_a$ depends only on $a$. For each of the finitely many $N<N_a$, the function $V^\beta_N$ is continuous, positive for $t\ne0$ because $Z$ is then not almost surely constant, and tends to $N$ at infinity (Remark~\ref{rem:plateau}). So it is bounded below on $|t|\ge aN$.\qed
+
+\subsection{Optimality}
+\begin{remark}\label{rem:plateau}
+For fixed $N$ and $\beta$, $V^\beta_N(t)\to N$ as $|t|\to\infty$: by the Riemann--Lebesgue lemma $\E Z\to0$ and $\E|Z|^2=N+\sum_{j\ne k}\E e^{it(\lambda_j-\lambda_k)}\to N$. Hence every constant in Theorem~\ref{thm:main} is at least $1$, and the order $N$ cannot be improved.
+\end{remark}
+
+\begin{proposition}\label{prop:lowerconst}
+For $\beta\in\{1,2\}$ and every $t$ the limit $V^\beta_\infty(t):=\lim_{N\to\infty}V^\beta_N(t)$ exists, and $\liminf_{t\to\infty}V^\beta_\infty(t)/t\ge 4/(\beta\pi)$. For $\beta=4$ one has $\sup_{N,t}V^4_N(t)/t\ge\Phi_4(2)/2>1/2$, and $\lim_{s\to0^+}\Phi_4(s)/s=1/\pi$; consequently, for every sufficiently small $s>0$, $V^4_N(sN)\ge sN/(2\pi)$ for all large $N$.
+\end{proposition}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:omega}The real and imaginary parts of $Z$ are the linear statistics of $\cos tx$ and $\sin tx$. Let first $\beta=1$. By~\cite[Theorem~2.2]{LytovaPastur09}, whose normalisation agrees with~\eqref{eq:norm} when their variance parameter equals one, each of them converges after centring to a Gaussian variable; for $\beta=2$ the variance is one half as large~\cite[Remark~2.1]{LytovaPastur09}. As functions of $H$ they are Lipschitz with constant $|t|\sqrt N$ in the Frobenius norm, so Gaussian concentration gives tails $2\exp(-\beta r^2/(4t^2))$ uniformly in $N$. Hence the second moments converge too, and
+\[
+V^\beta_\infty(t)=\frac1{2\beta\pi^2}\int_{-2}^{2}\!\int_{-2}^{2}\frac{4\sin^2\!\bigl(t(x-y)/2\bigr)}{(x-y)^2}\,\omega(x,y)\,dx\,dy,\qquad \omega(x,y)=\frac{4-xy}{\sqrt{4-x^2}\sqrt{4-y^2}} .
+\]
+The integrand is nonnegative, so we may restrict to the square $|x|,|y|\le 2-\delta$, on which $\omega$ is continuous and $\omega(x,x)=1$. The kernels $r\mapsto 2\sin^2(tr/2)/(\pi t r^2)$ form an approximate identity as $t\to\infty$. Hence $\liminf V^\beta_\infty(t)/t\ge(2\beta\pi^2)^{-1}\cdot2\pi\cdot(4-2\delta)$. Let $\delta\to0$. The first claim for $\beta=4$ follows from $V^4_N(2N)/(2N)\to\Phi_4(2)/2$ and $\Phi_4(2)>1$.
+
+\leavevmode\phantomsection\label{nt:Phifour}For the second, write $\Phi_4(s)=\frac2\pi\int_0^\pi\sin^2\theta\,\kappa_4(q_\theta)\,d\theta$ with $q_\theta=s/(2\sin\theta)$, as in the proof of Lemma~\ref{lem:Phi}. Where $\sin\theta\ge s$ we have $q_\theta\le1/2$ and $\kappa_4(q_\theta)=q_\theta/2+O(q_\theta^2)$, so $\sin^2\theta\,\kappa_4(q_\theta)=\frac s4\sin\theta+O(s^2)$. The set where $\sin\theta<s$ contributes $O(s^3)$: there $\sin^2\theta<s^2$, and with $\sin\theta=sy$ we have $\int_0^1\kappa_4(1/(2y))\,dy<\infty$. Hence $\Phi_4(s)=s/\pi+O(s^2)$, and Theorem~\ref{thm:limit} gives the lower bound.
+\end{proof}
+
+\section{Numerical illustrations}\label{sec:num}
+
+The limit curves in this section are quadratures of~\eqref{eq:Phi}. All finite-$N$ curves are evaluations in double precision of exact formulas: $V^2_N=N-\|PGP\|_\HS^2$; the formula~\eqref{eq:V4} for $\beta=4$; and for $\beta=1$ the formula~\eqref{eq:step1} in the form~\eqref{eq:twotraces} for even $N$, with Hermite series truncated where their terms are negligible, and the second derivative of $\frac12\log\det B(W)$ for odd $N$. As a test, these formulas were compared with Monte Carlo estimates from the tridiagonal models of the three ensembles for $N\le32$. The statements made in this section about maxima, cusps, rates and constants are numerical observations; none of them is proved here.
+
+Figure~\ref{fig:variance} shows $V^\beta_N(t)$ against $t$ and Figure~\ref{fig:rescaled} the rescaled variance. For $\beta=1$ the finite-$N$ curves are close to the average $\Phi_1$ in~\eqref{eq:Phi}, which is a prediction and is not proved here.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_variance.pdf}
+\caption{$V^\beta_N(t)$ against $t$, logarithmic scales, for $N=4,16,64$. Lines: exact finite-$N$ formulas. Circles: Monte Carlo simulation for $N=16$ with $20000$ samples of the tridiagonal models (seeds $7001$, $7002$, $7004$ for $\beta=1,2,4$); bars of two standard errors are hidden by the circles where they are small.}
+\label{fig:variance}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_rescaled.pdf}
+\caption{$V^\beta_N(sN)/N$ against $s$ for $N=8,32,128$ (exact finite-$N$ formulas) and the average $\Phi_\beta$ of~\eqref{eq:Phi}. For $\beta=2$ and $\beta=4$ the latter is the limit (Theorem~\ref{thm:limit}). For $\beta=1$ (dashed) it is a heuristic prediction.}
+\label{fig:rescaled}
+\end{figure}
+
+\paragraph{The critical time.} The function $\Phi_4$ appears to attain its maximum at $s=2$, where $\Phi_4(2)=1.3615318\ldots$, and to have a cusp there: a finite slope, about $1.09$, on the left and a square-root behaviour $\Phi_4(2+\delta)\approx\Phi_4(2)-\sqrt\delta$ on the right (Figure~\ref{fig:cusp}). At finite $N$ the curve oscillates for $s<2$, and the oscillations shrink as $N$ grows. At $s=2$ itself the distance to the limit behaves like $0.28\,N^{-1/3}$ for $16\le N\le1024$, much slower than the distance $0.03/N$ observed for the unitary ensemble (Figure~\ref{fig:error}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_cusp.pdf}
+\caption{The limit $\Phi_4$ (quadrature of~\eqref{eq:Phi}) and $V^4_N(sN)/N$ for $N=32,128,512$ (exact finite-$N$ formula) near $s=2$. That the maximum of $\Phi_4$ is at $s=2$, and the form of the cusp, are numerical observations.}
+\label{fig:cusp}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_error.pdf}
+\caption{The distance to the limit at $t=2N$, for $N=8,16,\dots,1024$, computed from the exact finite-$N$ formulas, on logarithmic scales. Dashed lines show the slopes $N^{-1/3}$ and $N^{-1}$; the rates are observed, not proved.}
+\label{fig:error}
+\end{figure}
+
+\paragraph{Constants.} Figure~\ref{fig:sup} shows the largest value of $V^\beta_N(t)/t$ found on a grid of times. It is about $0.648$ for $\beta=2$, below the constant $C_*$ of Theorem~\ref{thm:main}; it reaches $1.275$ for $\beta=1$ at $N=32$, slightly above the value $4/\pi\approx1.273$ of Proposition~\ref{prop:lowerconst} and still increasing; and it is about $0.68$ for $\beta=4$, close to $\Phi_4(2)/2$. The proof does not give an explicit constant for $\beta=1,4$. We also do not know whether $V^\beta_N(t)\ge c\min(|t|,N)$ for all $|t|\ge1$ with an absolute $c>0$; Theorem~\ref{thm:lower} covers $|t|\ge aN$ for $\beta=2,4$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_sup.pdf}
+\caption{The largest value of $V^\beta_N(t)/t$ over a grid of times $0<t\le\max(3N,4)$, computed from the exact finite-$N$ formulas. These are numerical lower estimates of the best constants in a bound linear in $t$. The dashed line is $4/\pi$, the dotted line $\Phi_4(2)/2$.}
+\label{fig:sup}
+\end{figure}
+
+\section{Open problems}\label{sec:open}
+
+\emph{The orthogonal limit.} Does $V^1_N(sN)/N$ converge to $\Phi_1(s)$? For $N$ even, \eqref{eq:I} writes the variance as $2\Lambda_N$ plus the principal value term $\tau J$ and the boundary terms $a_1^2$, $a_2$, $a_3$. The proof drops $-a_1^2$ for its sign and bounds the other extra terms by multiples of $t$, which at $t=sN$ is the size of the limit itself; a limit theorem needs the asymptotics of all of them.
+
+\emph{The best constant.} What is $\sup_{N,t}V^\beta_N(t)/|t|$? For $\beta=2$ it lies between $2/\pi$ and $C_*$. The constant $C_*$ cannot be improved over the class of all Jacobi matrices~\cite[Theorem~2.2]{Shmalo26}, but the computations of Section~\ref{sec:num} indicate a smaller value, about $0.648$, for the GUE. For $\beta=1,4$ the proof gives no explicit constant, since it uses the uniform boundedness of the Hermite partial sums on $L^3$.
+
+\emph{A uniform lower bound.} Is there an absolute constant $c>0$ with $V^\beta_N(t)\ge c\min(|t|,N)$ for all $|t|\ge1$? Theorem~\ref{thm:lower} covers $|t|\ge aN$ for $\beta=2,4$. It rests on a limit theorem, which gives no uniformity as $t/N\to0$.
+
+\emph{The rate at the singularity.} Is $\Phi_4(2)-V^4_N(2N)/N$ of order $N^{-1/3}$, as Figure~\ref{fig:error} suggests? The limit is obtained by dominated convergence, which gives no rate.
+
+\emph{Wigner matrices.} Does $\Var\Tr e^{itH}\le C\min(|t|,N)$ hold for Wigner matrices with general entry laws? The proof uses the determinantal and Pfaffian structure of the Gaussian ensembles throughout.
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}).
+
+\section*{Funding}
+{\emergencystretch=1em
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+\par}
+
+\section*{Code and data availability}
+The programs that check the identities and formulas numerically, compute the data of Section~\ref{sec:num} and draw the figures are at \url{https://github.com/yspennstate/gaussian-ensemble-trace-variance}. They need Python~3 with NumPy, SciPy and Matplotlib and use simulated matrices only. The method of the research system, Math Brain, is described at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainPaper} and the Brain framework. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+Claude agents (Anthropic, \texttt{claude-\allowbreak sonnet-5-6}) proved the bounds and limit theorems and wrote the programs, figures and text on 26 and 27 December 2026. Separate Claude agents checked the proofs line by line and recomputed the numerical values. A further Claude agent prepared the release version, adding the table of notation and the list of open problems. The bounds for the orthogonal and symplectic ensembles and the symplectic limit are the new results. The unitary bound is~\cite[Theorem~2.2]{Shmalo26}, the unitary limit is known~\cite{BrezinHikami97,Forrester21,Shmalo26}, and the proofs rest on the Hermite expansion estimates of Askey and Wainger~\cite{AskeyWainger65} and of Koch and Tataru~\cite{KochTataru05}. The numerical values were computed in Python with NumPy and SciPy; they illustrate the theorems and prove nothing. No interactive theorem prover was used. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+
+\begin{thebibliography}{99}
+
+\bibitem{AskeyWainger65} R.~Askey and S.~Wainger, Mean convergence of expansions in Laguerre and Hermite series, \emph{Amer.\ J.\ Math.} \textbf{87} (1965), 695--708, doi:10.2307/2373069.
+
+\bibitem{BorodinKanzieper07} A.~Borodin and E.~Kanzieper, A note on the Pfaffian integration theorem, \emph{J.\ Phys.\ A} \textbf{40} (2007), F849--F855, doi:10.1088/1751-8113/40/36/F01, \texttt{arXiv:0707.2784}.
+
+\bibitem{BrezinHikami97} E.~Br\'ezin and S.~Hikami, Spectral form factor in a random matrix theory, \emph{Phys.\ Rev.\ E} \textbf{55} (1997), 4067--4083, \texttt{arXiv:cond-mat/9608116}.
+
+\bibitem{deBruijn55} N.~G.~de Bruijn, On some multiple integrals involving determinants, \emph{J.\ Indian Math.\ Soc.} \textbf{19} (1955), 133--151, doi:10.18311/jims/1955/17010.
+
+\bibitem{CardonaRuzhansky18} D.~Cardona and M.~Ruzhansky, H\"ormander condition for pseudo-multipliers associated to the harmonic oscillator, 2018, \texttt{arXiv:1810.01260}.
+
+\bibitem{CipolloniErdosSchroder23} G.~Cipolloni, L.~Erd\H{o}s, and D.~Schr\"oder, On the spectral form factor for random matrices, \emph{Comm.\ Math.\ Phys.} \textbf{401} (2023), 1665--1700, doi:10.1007/s00220-023-04692-y, \texttt{arXiv:2109.06712}.
+
+\bibitem{Cotler17} J.~S.~Cotler, G.~Gur-Ari, M.~Hanada, J.~Polchinski, P.~Saad, S.~H.~Shenker, D.~Stanford, A.~Streicher, and M.~Tezuka, Black holes and random matrices, \emph{J.\ High Energy Phys.} \textbf{2017} (2017), no.~5, 118, \texttt{arXiv:1611.04650}.
+
+\bibitem{DiUbaldo25} G.~Di Ubaldo, A.~Etkin, F.~M.~Haehl, and M.~Rozali, Mind the crosscap: $\tau$-scaling in non-orientable gravity and time-reversal-invariant systems, 2025, \texttt{arXiv:2509.20448}.
+
+\bibitem{DLMF} \emph{NIST Digital Library of Mathematical Functions}, F.~W.~J.~Olver et al., eds., \S\S18.9 and 18.18, \url{https://dlmf.nist.gov/18}.
+
+\bibitem{Forrester21} P.~J.~Forrester, Differential identities for the structure function of some random matrix ensembles, \emph{J.\ Stat.\ Phys.} \textbf{183} (2021), 33, \texttt{arXiv:2006.00668}.
+
+\bibitem{KochTataru05} H.~Koch and D.~Tataru, $L^p$ eigenfunction bounds for the Hermite operator, \emph{Duke Math.\ J.} \textbf{128} (2005), 369--392, \texttt{arXiv:math/0402261}.
+
+\bibitem{KonigH92} H.~K\"onig, Vector-valued Lagrange interpolation and mean convergence of Hermite series, 1992, \texttt{arXiv:math/9208202}.
+
+\bibitem{KonigW05} W.~K\"onig, Orthogonal polynomial ensembles in probability theory, \emph{Probab.\ Surv.} \textbf{2} (2005), 385--447, \texttt{arXiv:math/0403090}.
+
+\bibitem{Kopel15} P.~Kopel, Regularity conditions for convergence of linear statistics of GUE, 2015, \texttt{arXiv:1510.02988}.
+
+\bibitem{LandonSosoe22} B.~Landon and P.~Sosoe, Almost-optimal bulk regularity conditions in the CLT for Wigner matrices, 2022, \texttt{arXiv:2204.03419}.
+
+\bibitem{LytovaPastur09} A.~Lytova and L.~Pastur, Central limit theorem for linear eigenvalue statistics of random matrices with independent entries, \emph{Ann.\ Probab.} \textbf{37} (2009), 1778--1840, doi:10.1214/09-AOP452, \texttt{arXiv:0809.4698}.
+
+\bibitem{Okuyama19} K.~Okuyama, Spectral form factor and semi-circle law in the time direction, \emph{J.\ High Energy Phys.} \textbf{2019} (2019), no.~2, 161, \texttt{arXiv:1811.09988}.
+
+\bibitem{Shcherbina11} M.~Shcherbina, Central limit theorem for linear eigenvalue statistics of the Wigner and sample covariance random matrices, 2011, \texttt{arXiv:1101.3249}.
+
+\bibitem{Shmalo26} Y.~Shmalo, Filtered, finite-temperature, and multi-cut spectral form factors on the ramp and plateau for orthogonal polynomial ensembles, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.25668610}.
+
+\bibitem{SosoeWong13} P.~Sosoe and P.~Wong, Regularity conditions in the CLT for linear eigenvalue statistics of Wigner matrices, \emph{Adv.\ Math.} \textbf{249} (2013), 37--87, doi:10.1016/j.aim.2013.09.004, \texttt{arXiv:1210.5666}.
+
+\bibitem{Thangavelu93} S.~Thangavelu, \emph{Lectures on Hermite and Laguerre Expansions}, Mathematical Notes 42, Princeton University Press, 1993.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method and worked examples}, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026, \url{https://doi.org/10.5281/zenodo.24156239}.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}
+\phantomsection\label{sec:notation}
+For each symbol the table links to its section and to the place where it is introduced. A letter with two meanings has both stated.
+
+\begingroup\small
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.41\textwidth}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Introduced\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\beta$ & Ensemble index $1,2,4$ (GOE, GUE, GSE) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:H]{p.~\pageref*{nt:H}}}\\
+$H$, $H_N$ & Random matrix of the ensemble & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:H]{p.~\pageref*{nt:H}}}\\
+$N$ & Number of eigenvalues (Kramers pairs counted once) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:H]{p.~\pageref*{nt:H}}}\\
+$\lambda_1,\dots,\lambda_N$, $\lambda_j$ & Eigenvalues & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:H]{p.~\pageref*{nt:H}}}\\
+$j$, $k$ as indices & Integer indices; $l$, $n$, $m$ and an index $i$ are used in the same way ($m$ is also a diagonal, see $m_1$) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[eq:norm]{p.~\pageref*{eq:norm}}}\\
+$\rho(E)$, $E$ & Semicircle density; energy & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:rho]{p.~\pageref*{nt:rho}}}\\
+$(\cdot)_+$ & Positive part & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[eq:norm]{p.~\pageref*{eq:norm}}}\\
+$\R$ & The real numbers & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:rho]{p.~\pageref*{nt:rho}}}\\
+$i$ & Imaginary unit & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:Tr]{p.~\pageref*{nt:Tr}}}\\
+$\E$ & Expectation & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[eq:ZV]{p.~\pageref*{eq:ZV}}}\\
+$\Var$ & Variance & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[cor:stat]{p.~\pageref*{cor:stat}}}\\
+$\Tr$ & Matrix trace & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:Tr]{p.~\pageref*{nt:Tr}}}\\
+$t$ & Time & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[eq:ZV]{p.~\pageref*{eq:ZV}}}\\
+$Z$, $Z_N(t)$ & The trace of the propagator, $\sum_je^{it\lambda_j}$ & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[eq:ZV]{p.~\pageref*{eq:ZV}}}\\
+$V^\beta_N(t)$ & Variance of the trace $Z_N(t)$ & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[eq:ZV]{p.~\pageref*{eq:ZV}}}\\
+$\kappa_2$, $\kappa_4$, $r$ & Local form factors and their argument ($r$ is also a variable of integration or summation) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[eq:kappa]{p.~\pageref*{eq:kappa}}}\\
+$\kappa_1$ & Local form factor of the orthogonal ensemble & \mbox{\hyperref[sec:back]{\S\ref*{sec:back}}} & \mbox{\hyperref[eq:kappa1]{p.~\pageref*{eq:kappa1}}}\\
+$s$ & Rescaled time $t/N$ & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[eq:Phi]{p.~\pageref*{eq:Phi}}}\\
+$\Phi_\beta$ & Average of $\kappa_\beta$ over the semicircle & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[eq:Phi]{p.~\pageref*{eq:Phi}}}\\
+$a$, $c_a$ & Lower threshold $|t|\ge aN$ and the constant there & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[thm:lower]{p.~\pageref*{thm:lower}}}\\
+$f$, $\hat f$ & Test function and its Fourier density (Corollary~\ref{cor:stat}); elsewhere $f$ is a generic function & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[cor:stat]{p.~\pageref*{cor:stat}}}\\
+$\epsilon$, $C_\epsilon$ & Small positive exponent and a constant depending on it (not the operator $\eps$) & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:Ceps]{p.~\pageref*{nt:Ceps}}}\\
+$H^{r}$, $\dot H^{1/2}$ & Sobolev spaces & \mbox{\hyperref[sec:back]{\S\ref*{sec:back}}} & \mbox{\hyperref[nt:sob]{p.~\pageref*{nt:sob}}}\\
+$L^p$, $p$ & Lebesgue space and its exponent & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[nt:pair]{p.~\pageref*{nt:pair}}}\\
+$\ll$ & Smaller by an unbounded factor & \mbox{\hyperref[sec:back]{\S\ref*{sec:back}}} & \mbox{\hyperref[nt:ll]{p.~\pageref*{nt:ll}}}\\
+$O(\cdot)$ & Bounded by a constant multiple & \mbox{\hyperref[sec:odd]{\S\ref*{sec:odd}}} & \mbox{\hyperref[nt:bigO]{p.~\pageref*{nt:bigO}}}\\
+$M$ & Number of Hermite functions: $N$ for $\beta=1,2$, $2N$ for $\beta=4$ (and $N-1$ for odd $N$, $\beta=1$) & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[nt:tau]{p.~\pageref*{nt:tau}}}\\
+$x_j$ & Rescaled eigenvalues $\lambda_j\sqrt{M/2}$ & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[eq:tau]{p.~\pageref*{eq:tau}}}\\
+$\Lambda_M(\tau)$ & The squared off-diagonal norm $\|(1-P_M)GP_M\|_\HS^2$ & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[eq:Lambda]{p.~\pageref*{eq:Lambda}}}\\
+$m_1$, $m_4$ & Diagonals of $P^\perp QP^\perp$ and $P(1-Q)P$ & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[eq:mm]{p.~\pageref*{eq:mm}}}\\
+$m_\beta$, $\J_\beta$ & The diagonal $m_1$ or $m_4$, and its principal value integral $\pv\int m_\beta(q)\,dq/q$ (written $\J_1$, $\J_4$) & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[nt:Jb]{p.~\pageref*{nt:Jb}}}\\
+$\pv$ & Principal value & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:pvint]{p.~\pageref*{nt:pvint}}}\\
+$C_*$ & The number $\max_{x>0}\sin^2x/x$, the constant of the unitary bound & \mbox{\hyperref[sec:intro]{\S\ref*{sec:intro}}} & \mbox{\hyperref[nt:Cstar]{p.~\pageref*{nt:Cstar}}}\\
+$C$ & Positive absolute constant, which may change & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[nt:C]{p.~\pageref*{nt:C}}}\\
+$\varphi_k$ & Hermite functions & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[nt:phi]{p.~\pageref*{nt:phi}}}\\
+$\Hc_M$ & Span of $\varphi_0,\dots,\varphi_{M-1}$ & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[nt:phi]{p.~\pageref*{nt:phi}}}\\
+$D$, prime & Derivative $d/dx$ & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[eq:rec]{p.~\pageref*{eq:rec}}}\\
+$\pr fg$, $\ip fg$ & $\int fg$ and $\int\bar fg$ & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[nt:pair]{p.~\pageref*{nt:pair}}}\\
+bar & Complex conjugate & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[nt:pair]{p.~\pageref*{nt:pair}}}\\
+$\Rea$ & Real part & \mbox{\hyperref[sec:odd]{\S\ref*{sec:odd}}} & \mbox{\hyperref[eq:Xi]{p.~\pageref*{eq:Xi}}}\\
+$\|\cdot\|$, $\|\cdot\|_p$ & $L^2$ norm (and operator norm), $L^p$ norm & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[nt:pair]{p.~\pageref*{nt:pair}}}\\
+$\|\cdot\|_\HS$, $\|\cdot\|_\trn$ & Hilbert--Schmidt norm, trace norm & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[nt:pair]{p.~\pageref*{nt:pair}}}\\
+$\tr$ & Trace of a trace-class operator & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[eq:Lambda]{p.~\pageref*{eq:Lambda}}}\\
+$P_M$, $P_M^\perp$ & Projection on $\Hc_M$ and its complement & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[nt:pair]{p.~\pageref*{nt:pair}}}\\
+$K_M(x,y)$, $K_M(x)$ & Kernel of $P_M$ and its diagonal & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[nt:KM]{p.~\pageref*{nt:KM}}}\\
+$\eps$, $\sgn$ & Integration against $\tfrac12\sgn(x-y)$; sign function & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[eq:eps]{p.~\pageref*{eq:eps}}}\\
+$a\otimes b$ & Rank-one operator sending $f$ to $a\pr bf$ & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[nt:tensor]{p.~\pageref*{nt:tensor}}}\\
+$[A,B]$, $\{A,B\}$ & Commutator and anticommutator & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[nt:tensor]{p.~\pageref*{nt:tensor}}}\\
+$\Fo$ & Unitary Fourier transform & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[nt:F]{p.~\pageref*{nt:F}}}\\
+$\tau$ & The rescaled time $t\sqrt{2/M}$ & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[eq:tau]{p.~\pageref*{eq:tau}}}\\
+$G$, $G^*$ & $e^{i\tau x}$, $e^{-i\tau x}$, as functions and multipliers & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[eq:tau]{p.~\pageref*{eq:tau}}}\\
+$x$, $y$ & Real variables & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[eq:eps]{p.~\pageref*{eq:eps}}}\\
+$q$ & The Fourier variable, also a real variable of integration & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[nt:F]{p.~\pageref*{nt:F}}}\\
+$h$, $g$, $k$ & Generic functions; $h_j$, $g_j$ and $g$ are defined below & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[nt:F]{p.~\pageref*{nt:F}}}\\
+$h$ & Argument of the operator $\Pi$ & \mbox{\hyperref[sec:even]{\S\ref*{sec:even}}} & \mbox{\hyperref[nt:Pi]{p.~\pageref*{nt:Pi}}}\\
+$h$ & Argument of the map $\Theta$ & \mbox{\hyperref[sec:odd]{\S\ref*{sec:odd}}} & \mbox{\hyperref[nt:chi]{p.~\pageref*{nt:chi}}}\\
+$A$ & $\sup_M\|P_M\|_{L^3\to L^3}$ (in Lemma~\ref{lem:inverse} and after, $A$ with a subscript is an operator) & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[eq:AW]{p.~\pageref*{eq:AW}}}\\
+$\varrho_m$ & The product $\prod_{l\le m}\sqrt{l/(l+1/2)}$ & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[nt:bm]{p.~\pageref*{nt:bm}}}\\
+$\delta_{k,M-1}$ & Kronecker symbol (also with other indices) & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[nt:kron]{p.~\pageref*{nt:kron}}}\\
+$\delta$, $C_\delta$ & Small parameter or cut-off radius, and a constant depending on it & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[lem:point]{p.~\pageref*{lem:point}}}\\
+$\mathcal E$ & Energy function in the proof of Lemma~\ref{lem:point} & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[nt:energy]{p.~\pageref*{nt:energy}}}\\
+$c_0$ & Constant in the lower bound for $|\int\varphi_n|$ & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[nt:c0]{p.~\pageref*{nt:c0}}}\\
+$n$ & Degree of a Hermite function, also a summation index & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[lem:diag]{p.~\pageref*{lem:diag}}}\\
+$P$, $P^\perp$ & Short forms of $P_M$ and $1-P_M$ & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[nt:cu]{p.~\pageref*{nt:cu}}}\\
+$\Hc$ & Short form of $\Hc_M$ & \mbox{\hyperref[sec:even]{\S\ref*{sec:even}}} & \mbox{\hyperref[nt:even]{p.~\pageref*{nt:even}}}\\
+$c$ & The constant $\sqrt{M/2}$ & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[eq:cuw]{p.~\pageref*{eq:cuw}}}\\
+$u$, $u^+$ & Hermite functions $\varphi_{M-1}$, $\varphi_M$ & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[eq:cuw]{p.~\pageref*{eq:cuw}}}\\
+$w$, $w^+$ & Their integrals $\eps u$, $\eps u^+$ & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[eq:cuw]{p.~\pageref*{eq:cuw}}}\\
+$D_M$, $\Ec$ & $PDP$ and $P\eps P$ on $\Hc_M$ & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[lem:inverse]{p.~\pageref*{lem:inverse}}}\\
+$\hat p$, $\hat n$ & $-iD$ and the number operator & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[nt:Nhat]{p.~\pageref*{nt:Nhat}}}\\
+$g_j$ & Modulus of a matrix element of $G$ or $G^*$ & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[nt:gj]{p.~\pageref*{nt:gj}}}\\
+$q_0$, $q_1$, $B_0$, $B_1$, $f_\infty$, $f_2$ & Cut-offs, bounds and the two parts of a function & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[lem:split]{p.~\pageref*{lem:split}}}\\
+$1_{(\cdot)}$ & Indicator function & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[lem:split]{p.~\pageref*{lem:split}}}\\
+$G_\pm$ & $G$ or $G^*$ & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[nt:Gpm]{p.~\pageref*{nt:Gpm}}}\\
+$U$, $v$ & Multiplier of modulus at most one; unit vector of $\Hc_m$ & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[eq:splitbound]{p.~\pageref*{eq:splitbound}}}\\
+$\Tc$, $Q$ & Shift by $\tau$; $\Tc P\Tc^{-1}$ & \mbox{\hyperref[sec:tools]{\S\ref*{sec:tools}}} & \mbox{\hyperref[nt:T]{p.~\pageref*{nt:T}}}\\
+$[O]$, $\tr_{\Hc}$, $O$ & Matrix of an operator $O$ on $\Hc$ and its trace & \mbox{\hyperref[sec:even]{\S\ref*{sec:even}}} & \mbox{\hyperref[nt:even]{p.~\pageref*{nt:even}}}\\
+$W$ & Test weight & \mbox{\hyperref[sec:even]{\S\ref*{sec:even}}} & \mbox{\hyperref[eq:debruijn]{p.~\pageref*{eq:debruijn}}}\\
+$\Gamma(W)$ & de Bruijn matrix for $\beta=1$, even size & \mbox{\hyperref[sec:even]{\S\ref*{sec:even}}} & \mbox{\hyperref[eq:debruijn]{p.~\pageref*{eq:debruijn}}}\\
+$\xi$, $\xi'$, $\partial$, $\partial'$ & Parameters in $W$ and derivatives at $0$ & \mbox{\hyperref[sec:even]{\S\ref*{sec:even}}} & \mbox{\hyperref[nt:s]{p.~\pageref*{nt:s}}}\\
+$\Pi$ & The operator $D_MP\eps$ & \mbox{\hyperref[sec:even]{\S\ref*{sec:even}}} & \mbox{\hyperref[nt:Pi]{p.~\pageref*{nt:Pi}}}\\
+$\eps^\perp$ & The compression $P^\perp\eps P^\perp$ & \mbox{\hyperref[sec:even]{\S\ref*{sec:even}}} & \mbox{\hyperref[nt:epsperp]{p.~\pageref*{nt:epsperp}}}\\
+$\eta$ & A function $\eps^\perp h$ & \mbox{\hyperref[sec:even]{\S\ref*{sec:even}}} & \mbox{\hyperref[nt:eta]{p.~\pageref*{nt:eta}}}\\
+$\gamma_j$, $J$ & $P^\perp G^*\varphi_j$ and $\sum_j\ip{\gamma_j}{i\eps\gamma_j}$ & \mbox{\hyperref[sec:even]{\S\ref*{sec:even}}} & \mbox{\hyperref[eq:scalars]{p.~\pageref*{eq:scalars}}}\\
+$a_1$, $a_2$, $a_3$ & Boundary terms for the GOE & \mbox{\hyperref[sec:even]{\S\ref*{sec:even}}} & \mbox{\hyperref[eq:scalars]{p.~\pageref*{eq:scalars}}}\\
+$\Dm$ & Matrix of $D_M$ & \mbox{\hyperref[sec:even]{\S\ref*{sec:even}}} & \mbox{\hyperref[eq:step1]{p.~\pageref*{eq:step1}}}\\
+${}^T$ & Transpose & \mbox{\hyperref[sec:even]{\S\ref*{sec:even}}} & \mbox{\hyperref[nt:transp]{p.~\pageref*{nt:transp}}}\\
+$h_j$, $p_j$ & The functions $G^*\varphi_j$ and $PG^*\varphi_j$ & \mbox{\hyperref[sec:even]{\S\ref*{sec:even}}} & \mbox{\hyperref[nt:hp]{p.~\pageref*{nt:hp}}}\\
+$J_0$ & A principal value integral & \mbox{\hyperref[sec:even]{\S\ref*{sec:even}}} & \mbox{\hyperref[nt:Jzero]{p.~\pageref*{nt:Jzero}}}\\
+$\ell$, $\varpi$, $\mu$ & The number $\int u^+$, the function $u^+/\ell$ and the function $P1$ & \mbox{\hyperref[sec:odd]{\S\ref*{sec:odd}}} & \mbox{\hyperref[eq:odddata]{p.~\pageref*{eq:odddata}}}\\
+$\mu_j$ & Coefficients of $\mu$ & \mbox{\hyperref[sec:odd]{\S\ref*{sec:odd}}} & \mbox{\hyperref[nt:chi]{p.~\pageref*{nt:chi}}}\\
+$B(W)$ & Bordered de Bruijn matrix & \mbox{\hyperref[sec:odd]{\S\ref*{sec:odd}}} & \mbox{\hyperref[eq:debruijnodd]{p.~\pageref*{eq:debruijnodd}}}\\
+$\tilde\chi_j$, $X_j$, $\hat\Gamma(W)$ & Modified basis, weighted basis and reduced matrix & \mbox{\hyperref[sec:odd]{\S\ref*{sec:odd}}} & \mbox{\hyperref[nt:Xj]{p.~\pageref*{nt:Xj}}}\\
+$\Xi_0$, $\vartheta$ & Scalars $1-\vartheta^2$; $\pr{u^+}G/\ell$ & \mbox{\hyperref[sec:odd]{\S\ref*{sec:odd}}} & \mbox{\hyperref[nt:Xiz]{p.~\pageref*{nt:Xiz}}}\\
+$\chi_j$ & Shifted basis functions $\varphi_j-\mu_j\varpi$ & \mbox{\hyperref[sec:odd]{\S\ref*{sec:odd}}} & \mbox{\hyperref[nt:chi]{p.~\pageref*{nt:chi}}}\\
+$f$, $f^\dagger$, $r^f_j$, $\Theta$ & $f\in\{G,G^*\}$ and the other one; $\pr f{\chi_j}$; the map sending $h$ to $h-(\int h)\varpi$ & \mbox{\hyperref[sec:odd]{\S\ref*{sec:odd}}} & \mbox{\hyperref[nt:chi]{p.~\pageref*{nt:chi}}}\\
+$A_f$, $v_f$, $z_f$ & Operator, vector and scaled vector $P\{f,\eps\}P$, $P\{f,\eps\}\varpi$, $\ell v_f$ & \mbox{\hyperref[sec:odd]{\S\ref*{sec:odd}}} & \mbox{\hyperref[nt:vz]{p.~\pageref*{nt:vz}}}\\
+$\psi_j$ & Coefficients $\pr{\varphi_j}{(G\eps G^*+G^*\eps G)\varpi}$ & \mbox{\hyperref[sec:odd]{\S\ref*{sec:odd}}} & \mbox{\hyperref[nt:psi]{p.~\pageref*{nt:psi}}}\\
+$\zeta$ & The scalar $\pr u{z_f}$ & \mbox{\hyperref[sec:odd]{\S\ref*{sec:odd}}} & \mbox{\hyperref[nt:zeta]{p.~\pageref*{nt:zeta}}}\\
+$\Xi_1$, $\Xi_2$ & Correction terms of the second identity & \mbox{\hyperref[sec:odd]{\S\ref*{sec:odd}}} & \mbox{\hyperref[eq:Xi]{p.~\pageref*{eq:Xi}}}\\
+$t_M$ & Time rescaled to size $M$, $t\sqrt{M/N}$ & \mbox{\hyperref[sec:odd]{\S\ref*{sec:odd}}} & \mbox{\hyperref[nt:tM]{p.~\pageref*{nt:tM}}}\\
+$S_f$ & The antisymmetric matrix $\mu v_f^T-v_f\mu^T$ & \mbox{\hyperref[sec:odd]{\S\ref*{sec:odd}}} & \mbox{\hyperref[nt:Sf]{p.~\pageref*{nt:Sf}}}\\
+$\mathbf a$, $\mathbf a'$ & Generic vectors & \mbox{\hyperref[sec:odd]{\S\ref*{sec:odd}}} & \mbox{\hyperref[nt:aa]{p.~\pageref*{nt:aa}}}\\
+$z$, $b$ & $z_G$ and $A_Gu$ & \mbox{\hyperref[sec:odd]{\S\ref*{sec:odd}}} & \mbox{\hyperref[nt:z]{p.~\pageref*{nt:z}}}\\
+$z_j$ & Coefficients $\pr{\varphi_j}z$ & \mbox{\hyperref[sec:odd]{\S\ref*{sec:odd}}} & \mbox{\hyperref[nt:zj]{p.~\pageref*{nt:zj}}}\\
+$d$ & The vector $D_Mz$ & \mbox{\hyperref[sec:odd]{\S\ref*{sec:odd}}} & \mbox{\hyperref[nt:d]{p.~\pageref*{nt:d}}}\\
+$\Gamma_4(W)$ & de Bruijn matrix for $\beta=4$ & \mbox{\hyperref[sec:gse]{\S\ref*{sec:gse}}} & \mbox{\hyperref[eq:debruijn4]{p.~\pageref*{eq:debruijn4}}}\\
+$A^{(4)}_f$ & The operator $P(fD+Df)P$ & \mbox{\hyperref[sec:gse]{\S\ref*{sec:gse}}} & \mbox{\hyperref[nt:Afour]{p.~\pageref*{nt:Afour}}}\\
+$\hat G$, $\hat G^*$, $g$, $\bar g$ & Compressions and vectors $PGP$, $PG^*P$, $PGu^+$, $PG^*u^+$ & \mbox{\hyperref[sec:gse]{\S\ref*{sec:gse}}} & \mbox{\hyperref[nt:gsedata]{p.~\pageref*{nt:gsedata}}}\\
+$T_1$, $T_2$ & Two traces, $\tr(\Ec\hat G\hat G^*)$, $\tr(\Ec\hat G\Ec\hat G^*)$ & \mbox{\hyperref[sec:gse]{\S\ref*{sec:gse}}} & \mbox{\hyperref[nt:gsedata]{p.~\pageref*{nt:gsedata}}}\\
+$\Bc$ & Boundary term for the GSE & \mbox{\hyperref[sec:gse]{\S\ref*{sec:gse}}} & \mbox{\hyperref[eq:B]{p.~\pageref*{eq:B}}}\\
+$s_N$ & A sequence tending to $s$ & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} & \mbox{\hyperref[nt:sN]{p.~\pageref*{nt:sN}}}\\
+$s_n$ & A sequence tending to $s$ in the proof of the limit & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} & \mbox{\hyperref[nt:sn]{p.~\pageref*{nt:sn}}}\\
+$R(y)$, $\rho_M(y)$ & Semicircle radius and finite-size density, $\sqrt{(2-y^2)_+}$; $K_M(\sqrt My)/\sqrt M$ & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} & \mbox{\hyperref[nt:R]{p.~\pageref*{nt:R}}}\\
+$\alpha$, $\alpha'$ & Local variables in the bulk & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} & \mbox{\hyperref[nt:alpha]{p.~\pageref*{nt:alpha}}}\\
+$y_0$ & Auxiliary point beyond the edge & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} & \mbox{\hyperref[nt:yz]{p.~\pageref*{nt:yz}}}\\
+$\tau_M$, $\sigma_M$, $\sigma$, $\nu_\sigma$ & $\tau_M=\sigma_M\sqrt M$, its limit $\sigma$, and the limit density & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} & \mbox{\hyperref[nt:sig]{p.~\pageref*{nt:sig}}}\\
+$\nu_M$ & The rescaled function $m_4$ & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} & \mbox{\hyperref[nt:nuM]{p.~\pageref*{nt:nuM}}}\\
+$k_M$ & Rescaled kernel & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} & \mbox{\hyperref[nt:kM]{p.~\pageref*{nt:kM}}}\\
+$Q_M$, $Q_\infty$, $k$ & Rescaled projection, its limit, and the limit of the kernels $k_M$ & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} & \mbox{\hyperref[nt:QM]{p.~\pageref*{nt:QM}}}\\
+$\Omega_\sigma$ & Planar region whose sections give $\nu_\sigma$ & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} & \mbox{\hyperref[eq:nurep]{p.~\pageref*{eq:nurep}}}\\
+$p$, $q_\theta$, $\theta$ & In the proofs for $\Phi_\beta$: $R(x)$, $s/(2\sin\theta)$, angle & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} & \mbox{\hyperref[nt:qth]{p.~\pageref*{nt:qth}}}\\
+$N_a$ & Size beyond which the lower bound follows from the limit & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} & \mbox{\hyperref[nt:Na]{p.~\pageref*{nt:Na}}}\\
+$\Phi_4$ & The limit function of the symplectic ensemble, in its angle form & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} & \mbox{\hyperref[nt:Phifour]{p.~\pageref*{nt:Phifour}}}\\
+$V^\beta_\infty(t)$, $\omega(x,y)$ & Limit of $V^\beta_N(t)$ and the kernel in it & \mbox{\hyperref[sec:limit]{\S\ref*{sec:limit}}} & \mbox{\hyperref[nt:omega]{p.~\pageref*{nt:omega}}}\\
+\end{longtable}
+\endgroup
+
+\end{document}
